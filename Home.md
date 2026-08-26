@@ -1,3 +1,3 @@
 Welcome to the SEC-440 wiki!
 
--[Lab01: Preparing the Kingdom]
+-[[Lab01: Preparing the Kingdom]]
