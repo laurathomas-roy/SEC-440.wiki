@@ -6,16 +6,14 @@ In this lab, we verified access to the GOAD environment, installed and configure
 
 | Name                            | IP             |
 |---------------------------------|----------------|
-| WAN IP                          | 10.0.17.166/24 |
-| LAN IP                          | 10.0.5.2/24    |
-| Upstream Gateway                | 10.0.17.2/24   |
-| wks01 IP                        | 10.0.5.100/24  |
-| ad01 IP                         | 10.0.5.5/24    |
-| mgmt01 IP                       | 10.0.5.10/24   |
-| web01 IP                        | 10.0.5.200/24  |
-| nmon01 IP                       | 10.0.5.11/24   |
-| docker01 IP                     | 10.0.5.12/24   |
-| Default Gateway (wks, ad, mgmt) | 10.0.5.2/24    |
+| Ubuntu                          | 10.3.10.140/24 |
+| Win11    (DHCP)                 | 10.3.10.238/24 |
+| Kali                            | 10.3.10.99/24  |
+| SRV-02                          | 10.3.10.110/24 |
+| SRV-03                          | 10.3.10.154/24 |
+| DC-01                           | 10.3.10.179/24 |
+| DC-02                           | 10.3.10.211/24 |
+| DC-03                           | 10.3.10.131/24 |
 
 # Important Commands
 * ****
