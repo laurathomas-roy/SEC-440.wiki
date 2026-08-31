@@ -36,6 +36,8 @@ Now that I have verified access to all of my VMs, I will begin installing Sysmon
 First, I downloaded Sysmon from the [official Sysinternals page](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon).
 > for this journal, I am showing my process on my Client Win11 VM. This process is being done on ALL of my Windows systems.
 
+Along with this, I downloaded [this configuration file](https://raw.githubusercontent.com/olafhartong/sysmon-modular/master/sysmonconfig.xml). 
+
 
 
 ## Part 3: Installing and Configuring Velociraptor
