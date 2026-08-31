@@ -33,7 +33,10 @@ To begin, I made sure I had access to all of my VMs. I checked access to my GOAD
 ## Part 2: Installing Sysmon and Configuring Logging
 Now that I have verified access to all of my VMs, I will begin installing Sysmon (System Monitor) on all of the Windows systems in my environment. Sysmon is responsible for logging system activity (process creation, network connections, file changes, etc). I will be able to monitor for suspicious activity with Sysmon.
 
-First, I downloaded Sysmon (for this journal, I am showing my process on my Client Win11 VM. This process is being done on ALL of my Windows systems).
+First, I downloaded Sysmon from the [official Sysinternals page](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon).
+> for this journal, I am showing my process on my Client Win11 VM. This process is being done on ALL of my Windows systems.
+
+
 
 ## Part 3: Installing and Configuring Velociraptor
 
