@@ -46,7 +46,7 @@ export PATH
 
 Lastly, I saved and ran `source ~/.bashrc`, which reloads the .bashrc after making changes. I can now see my Zeek version number from my install:
 
-# PIC!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+<img width="346" height="54" alt="image" src="https://github.com/user-attachments/assets/4f56337a-9b8c-4663-b38e-ac1163040ef2" />
 
 ## Capturing and Analyzing Network Traffic
 
