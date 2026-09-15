@@ -1,3 +1,4 @@
 Welcome to the SEC-440 wiki!
 
--[[Lab01: Preparing the Kingdom]]
+- [[Lab01: Preparing the Kingdom]]
+- [[Lab02: My Watch has Ended, but Yours Just Started!]]
