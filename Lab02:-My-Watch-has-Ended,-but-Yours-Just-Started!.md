@@ -69,6 +69,35 @@ Now that I have my packet capture, I can analyze the traffic using Zeek. I used 
 
 This created five files: `conn.log, packet_filter.log, ssl.log, dns.log, and ssh.log`. conn.log represents TCP/UDP/ICMP connections, ssl.log represents SSL/TLS handshake information, dns.log represents DNS activity, and ssh.log represents SSH connections. Lastly, packet_filter.log seems to be for storing configurations used for filtering for the capture.
 
+Looking in the contents of the `conn.log` file, I researched what the headers mean:
+
+<img width="1701" height="307" alt="image" src="https://github.com/user-attachments/assets/48ca31ad-e298-4e4b-8dc9-ce48e49d2a3c" />
+
+```
+ts: timestamp
+uid: unique ID
+id.orig_h: source IP
+id.orig_p: source port
+id.resp_h: dest IP
+id.resp_p: dest port
+proto: transport protocol
+service: application protocol
+duration: time connection lasted
+orig_bytes: bytes sent by source
+resp_bytes: bytes recieved from dest
+conn_state: ending state of the connection
+local_orig: where the source is on the network
+local_resp: where the dest is on the network
+missed_bytes: bytes dropped
+history: letters showing flow of packets and flags
+orig_pkts: packets sent by source
+orig_ip_bytes: total IP packets sent by source
+resp_pkts: packets sent by dest
+resp_ip_bytes: total IP packets sent by dest
+tunnel_parents: UID of the parent connection (if encapsulated in a tunnel)
+```
+I used the `zeek-cut` command to only display the source IP and port, the dest IP and port, and the transport protocol used.
+
 ```
 ### Deliverable #2.3 – Check the contents of the “conn.log” file. What does the headers in the file mean, and what do values such as (ts, uid, id.orig_h, id.orig_p, etc) represent?
 
