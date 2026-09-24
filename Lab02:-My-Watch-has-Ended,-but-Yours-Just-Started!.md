@@ -4,7 +4,7 @@
 
 #### Requirements
 
-For this lab, I am using my Kali VM and my Ubuntu VM. As well as this, I have a Zeek script that I will use (along with a PCAP file) located [here](https://drive.google.com/file/d/1S-Y4jzNlnxTpDOD3dRHMIAKSdwEpuboA/view?usp=sharing) or [here](- https://pastebin.com/9LThmKPs). Password **infected**.
+For this lab, I am using my Kali VM and my Ubuntu VM. As well as this, I have a Zeek script that I will use (along with a PCAP file) located [here](https://drive.google.com/file/d/1S-Y4jzNlnxTpDOD3dRHMIAKSdwEpuboA/view?usp=sharing) or [here](https://pastebin.com/9LThmKPs). Password **infected**.
 
 ## Installing Zeek
 
