@@ -57,15 +57,15 @@ Now, it's time to start utilizing Zeek by capturing network traffic! I used the 
 
 During the time I was capturing, I generated some traffic, pinging google, champlain, and curling wikipedia. When this was done, I stopped the capture with `Ctrl+C`:
 
-![[Pasted image 20260921142503.png]]
+<img width="1443" height="408" alt="image" src="https://github.com/user-attachments/assets/c74150d5-40eb-469f-82e2-a1757b820e6d" />
 
 To verify the creation of this file and that it is formatted properly, I ran `file goad.pcap`:
 
-![[Pasted image 20260921144758.png]]
+<img width="706" height="56" alt="image" src="https://github.com/user-attachments/assets/4ac2e347-16aa-4cf1-93fa-87b2d0836f0a" />
 
 Now that I have my packet capture, I can analyze the traffic using Zeek. I used the following command to analyze the file:
 
-![[Pasted image 20260921145329.png]]
+<img width="563" height="81" alt="image" src="https://github.com/user-attachments/assets/fb6f4a55-927b-4323-9d48-875466d6d131" />
 
 This created five files: `conn.log, packet_filter.log, ssl.log, dns.log, and ssh.log`. conn.log represents TCP/UDP/ICMP connections, ssl.log represents SSL/TLS handshake information, dns.log represents DNS activity, and ssh.log represents SSH connections. Lastly, packet_filter.log seems to be for storing configurations used for filtering for the capture.
 
