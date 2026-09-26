@@ -99,23 +99,17 @@ tunnel_parents: UID of the parent connection (if encapsulated in a tunnel)
 ```
 I used the `zeek-cut` command to only display the source IP and port, the dest IP and port, and the transport protocol used.
 
-```
-### Deliverable #2.3 – Check the contents of the “conn.log” file. What does the headers in the file mean, and what do values such as (ts, uid, id.orig_h, id.orig_p, etc) represent?
+<img width="788" height="162" alt="image" src="https://github.com/user-attachments/assets/c5605d3f-fdda-465c-8037-503d291d24e7" />
 
-  Results generated with Zeek could be parsed using the “zeek-cut” command.
+The results displayed here are connections to `10.2.10.140` and `10.2.10.254` mostly, with connections to 8000 and 53. To add to these results the duration and unique identifier, I could add the `uid` and `duration` headers via zeek-cut.
 
-  
-Use the command below to test that:
+To find the details for the domains I accessed in testing, I ran the following commands:
 
-  
-cat conn.log | zeek-cut id.orig_h id.orig_p id.resp_h id.resp_p proto
+<img width="1100" height="84" alt="image" src="https://github.com/user-attachments/assets/e12c0f2d-f4b7-4d4f-a102-a1135340d94f" />
 
-### Deliverable #2.4 – What are the results displayed, and how could we add to those results the duration and a unique identifier for each entry?
+<img width="725" height="68" alt="image" src="https://github.com/user-attachments/assets/f2ad7fe4-0e58-417f-b702-5ec62933a489" />
 
-  
-
-### Deliverable #2.5 – Where did you find the details for the domains you accessed in your testing? Provide answers for each of the three tests you made at the beginning of this part of the lab.
-```
+<img width="682" height="34" alt="image" src="https://github.com/user-attachments/assets/d0e50bd1-4bc9-4537-80c4-db61561c24de" />
 
 ## Configuring Zeek using ZeekControl
 
@@ -127,47 +121,38 @@ To begin ZeekControl, I ran the following command:
 
 From here, I am provided with a shell and a ZeekControl command prompt. 
 
-# HELLO VRO ---------------------------------------
+<img width="449" height="153" alt="image" src="https://github.com/user-attachments/assets/26defd02-7aae-4a2e-bd39-bdbf69ce0eb4" />
 
-```
-I assume you are provided with a shell and a [ZeekControl] command prompt. Check the status of the current deployment. May need to edit 
+Below shows the status of Zeek, the deployment type, where it is running, and when it started. It is not currently running so there is no time for when it started:
 
-  
+<img width="511" height="70" alt="image" src="https://github.com/user-attachments/assets/0157497d-1a70-49b7-b9ad-5caa0544b57b" />
 
-Documentation- [https://docs.zeek.org/en/v8.2.2/tutorial/invoking-zeekctl.html](https://docs.zeek.org/en/v8.2.2/tutorial/invoking-zeekctl.html) 
+> I can use the `help` command to get an idea of what commands can be utilized, and for what!
 
-You may need to edit the node.cfg file to reflect the network interface of your ubuntu machine. Need to deploy after editing config files. 
+Below are sets of screenshots showing the following information: 
 
-  
+> Disk usage stats
 
-#### Deliverable #3.1 – What are the results for the following:
 
-1. Status of Zeek
-    
-2. Type of deployment
-    
-3. Where is it running
-    
-4. When did it start
-```
+> Currently loaded scripts
 
-I can use the `help` command to get an idea of what commands can be utilized, and for what!
 
-```
-#### Deliverable #3.2 – Answer based on that the following:
+> What the deploy command does
 
-1. Print the disk usage stats
-    
-2. What scripts are currently loaded
-    
-3. What does the deploy command do
-    
-4. Where is the zeekbase and zeekscriptdir for Zeek
-    
-5. What is the running version of Zeek
-    
-6. Where are the logs of Zeek stored
-```
+
+> Where the zeekbase and zeekscriptdir for Zeek is
+
+
+> Running version of Zeek
+
+
+> Where Zeek logs are stored
+
+
+
+
+
+
 
 I made sure I had a deployed Zeek instance before continuing, and I exited the ZeekControl shell.
 ## Using Zeek Scripts
