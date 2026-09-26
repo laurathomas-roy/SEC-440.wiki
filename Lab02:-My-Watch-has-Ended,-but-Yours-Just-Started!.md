@@ -131,30 +131,39 @@ Below shows the status of Zeek, the deployment type, where it is running, and wh
 
 Below are sets of screenshots showing the following information: 
 
-> Disk usage stats
+##### Disk usage stats
 
+<img width="554" height="70" alt="image" src="https://github.com/user-attachments/assets/9afc62af-05fa-46d9-94e9-16209d4c7a55" />
 
-> Currently loaded scripts
+##### Currently loaded scripts
 
+<img width="565" height="281" alt="image" src="https://github.com/user-attachments/assets/b7f5863c-3279-4eae-a54f-dad7cac79c39" />
 
-> What the deploy command does
+##### What the deploy command does
 
+<img width="655" height="218" alt="image" src="https://github.com/user-attachments/assets/c5798259-170c-4b21-aadb-210843c633d7" />
 
-> Where the zeekbase and zeekscriptdir for Zeek is
+##### Where the zeekbase and zeekscriptdir for Zeek is
 
+<img width="351" height="83" alt="image" src="https://github.com/user-attachments/assets/cc450ce8-931c-4b4e-9e2e-b9ee8ede4319" />
 
-> Running version of Zeek
+<img width="321" height="85" alt="image" src="https://github.com/user-attachments/assets/e178cb83-f74c-4132-a371-5ccf41062005" />
 
+##### Running version of Zeek
 
-> Where Zeek logs are stored
+Via config:
 
+<img width="227" height="78" alt="image" src="https://github.com/user-attachments/assets/082ee6a4-9137-415e-b564-a3a38c9b8547" />
 
+##### Where Zeek logs are stored
 
-
-
-
+<img width="515" height="588" alt="image" src="https://github.com/user-attachments/assets/bd9bf4ce-e98f-440f-a1c7-5e6ba140e7ed" />
 
 I made sure I had a deployed Zeek instance before continuing, and I exited the ZeekControl shell.
+
+<img width="335" height="159" alt="image" src="https://github.com/user-attachments/assets/84e71f94-6aee-4684-a021-361de4b3db31" />
+
+
 ## Using Zeek Scripts
 
 With the help of written scripts, Zeek can provide more features to help with my analysis. I am going to use a script to extract all files that were seen within the .pcap file.
