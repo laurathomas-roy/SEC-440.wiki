@@ -215,6 +215,8 @@ Now, I will begin the discovery process by running `CrackMapExec` using the **sm
 
 To examiine the traffic created, I utilized the conn.log Zeek-generated file, filtering for only port 445, aka the port used for SMB traffic. However, there was no logs of such connections within this view. I'm not really sure why this happened, and will probably need to discuss it with my professor.
 
+<img width="901" height="102" alt="image" src="https://github.com/user-attachments/assets/90c2cc07-4f7a-4e9f-89cc-3942cd1cd865" />
+
 Now, I will check the endpoint, aka GOAD-DC01, for its Windows Event Logs. Below shows my findings:
 
 ##### Network Connections
@@ -231,7 +233,6 @@ Now, I will check the endpoint, aka GOAD-DC01, for its Windows Event Logs. Below
 
 ##### Other Findings
 
-<img width="901" height="102" alt="image" src="https://github.com/user-attachments/assets/90c2cc07-4f7a-4e9f-89cc-3942cd1cd865" />
 
 ## Reflection
 - had bad time bc lab was for 24.04 while i was on 26.04
