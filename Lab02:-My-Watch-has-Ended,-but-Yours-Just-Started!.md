@@ -163,6 +163,7 @@ I made sure I had a deployed Zeek instance before continuing, and I exited the Z
 
 <img width="335" height="159" alt="image" src="https://github.com/user-attachments/assets/84e71f94-6aee-4684-a021-361de4b3db31" />
 
+<img width="619" height="113" alt="image" src="https://github.com/user-attachments/assets/1e4cad81-8b65-448d-865e-806dcfcee0ae" />
 
 ## Using Zeek Scripts
 
@@ -170,25 +171,31 @@ With the help of written scripts, Zeek can provide more features to help with my
 
 > Zeek scripts have the file extension `.bro` or `.zeek`.
 
-Before beginning, I created a new directory for each pcap file, otherwise the files will be overwritten by Zeek. The password for the script is `password_20180524`.
+Before beginning, I created a new directory for each pcap file, otherwise the files will be overwritten by Zeek. The password for the script is `infected_20180524`.
 
 Within my pcap1 directory, I ran:
 
-`sudo /opt/zeek/bin/zeek –Cr 2018-05-24-Trickbot-infection-in-AD-environment.pcap extract-all-files.zeek`
+`sudo /opt/zeek/bin/zeek –Cr 2018-05-24-Trickbot-infection-in-AD-environment.pcap ~/traffic/extract-all-files.bro`
+
+<img width="1145" height="203" alt="image" src="https://github.com/user-attachments/assets/2274d8ce-c7d1-41fc-81cf-7b99595413ae" />
 
 Within my pcap2 directory, I ran:
 
-`sudo /opt/zeek/bin/zeek –Cr 2018-05-24-Trickbot-infection-on-single-host.pcap`
+`sudo /opt/zeek/bin/zeek –Cr 2018-05-24-Trickbot-infection-on-single-host.pcap ~/traffic/extract-all-files.bro`
 
-```
-### Deliverable #4.1 – After running the previous command, what changed in the directory where the results are stored?
+<img width="1141" height="135" alt="image" src="https://github.com/user-attachments/assets/1e4eb428-a4f9-468d-af8c-f9e7cac54eb1" />
 
+After running these commands, I am able to see that log files were created, as well as a directory called `extract_files`. Within this directory are a series of files:
 
-### Deliverable #4.2 – How can we check what file types are extracted?
+<img width="1088" height="348" alt="image" src="https://github.com/user-attachments/assets/3c7506ab-5707-44bf-b87d-cbd0db2eb123" />
 
+I can check what file types have been extracted like below. The mime_type will show the file types, which are plaintext files and Windows executable files.
 
-### Deliverable #4.3 – How can we identify each file and from where it was downloaded? (hint → think ☺ )
-```
+<img width="853" height="388" alt="image" src="https://github.com/user-attachments/assets/d1c10b11-1310-4fe1-8f3c-bf1f9feab83f" />
+
+I can then check where exactly the file was downloaded from with the same command, but instead looking at the `filename` section. This shows each file and where it was downloaded from!
+
+<img width="1043" height="161" alt="image" src="https://github.com/user-attachments/assets/2aeb89a9-5c98-4f52-a123-d51c8b3b6d8d" />
 
 ## Traffic Analysis using Zeek + Friends
 
