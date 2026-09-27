@@ -201,7 +201,37 @@ I can then check where exactly the file was downloaded from with the same comman
 
 Now, I will now start doing some recon against the domain environment and see how I can discover this using Zeek and other tools!
 
+### Clear Windows Event Logs
 
+Before I start with the discovery process, I want to clear the logs on the target system so I can focus on one threat at a time. To clear the event logs, I used the below command with administrator privileges (via `cmd.exe`). Since I am going to focus on one system only, I will only be running this on GOAD-DC01. However, it is better to do this on all systems generally.
+
+`for /F "tokens=*" %1 in ('wevtutil.exe el') DO wevtutil.exe cl "%1"`
+
+### Using CrackMapExec
+
+Now, I will begin the discovery process by running `CrackMapExec` using the **smb** protocol! I made sure my Zeek instance was running prior to starting:
+
+<img width="915" height="346" alt="image" src="https://github.com/user-attachments/assets/11735db2-5ff3-4e94-aca7-44cae9b90d11" />
+
+To examiine the traffic created, I utilized the conn.log Zeek-generated file, filtering for only port 445, aka the port used for SMB traffic. However, there was no logs of such connections within this view. I'm not really sure why this happened, and will probably need to discuss it with my professor.
+
+Now, I will check the endpoint, aka GOAD-DC01, for its Windows Event Logs. Below shows my findings:
+
+##### Network Connections
+
+
+##### Null Sessions
+
+
+##### User Enumeration
+
+
+##### Weird User Logon/Logoff
+
+
+##### Other Findings
+
+<img width="901" height="102" alt="image" src="https://github.com/user-attachments/assets/90c2cc07-4f7a-4e9f-89cc-3942cd1cd865" />
 
 ## Reflection
 - had bad time bc lab was for 24.04 while i was on 26.04
