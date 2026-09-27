@@ -221,18 +221,33 @@ Now, I will check the endpoint, aka GOAD-DC01, for its Windows Event Logs. Below
 
 ##### Network Connections
 
+<img width="722" height="106" alt="image" src="https://github.com/user-attachments/assets/16fc881f-ed9b-4043-a1cc-0704711e608f" />
+
+Can't see anything, 5156, event viewer, etc:(
 
 ##### Null Sessions
 
+Below shows how CrackMapExec operates when scanning SMB, as it creates an anonymous session without credentials to gather info. 
+
+<img width="840" height="539" alt="image" src="https://github.com/user-attachments/assets/10c71229-538d-4a05-9271-eaa18dbd4ba6" />
+
+<img width="593" height="457" alt="image" src="https://github.com/user-attachments/assets/301eacbc-c85e-461e-ae27-d16bd83fc5f1" />
 
 ##### User Enumeration
 
+I was unable to find logs of User Enumeration:
+
+<img width="842" height="128" alt="image" src="https://github.com/user-attachments/assets/4f375f51-d617-4ecf-923d-c892625cbcd9" />
 
 ##### Weird User Logon/Logoff
 
+<img width="842" height="211" alt="image" src="https://github.com/user-attachments/assets/0d72c57b-ca43-4780-af0e-10a392e0c73a" />
+
+idek
 
 ##### Other Findings
 
+:(
 
 ## Reflection
 - had bad time bc lab was for 24.04 while i was on 26.04
