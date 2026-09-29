@@ -280,7 +280,7 @@ Now, moving back to Windows (DC-01). I checked the following Event Logs again:
 
 ##### Null Sessions
 
-
+There were no records of Null Sessions from DC-01, using the Event ID 4624. I believe this is due to the fact that nmap doesn't create sessions, unlike CrackMapExec.
 
 ##### User Enumeration
 
