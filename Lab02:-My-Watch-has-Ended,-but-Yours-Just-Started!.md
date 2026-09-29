@@ -253,8 +253,21 @@ idek
 
 Before moving forward, I deleted all the Zeek logs:
 
+<img width="643" height="472" alt="image" src="https://github.com/user-attachments/assets/5f6d87ec-df2d-4db4-abee-4bff0c9fecc0" />
+
 And then I cleared all Windows Event Logs:
 
+<img width="690" height="210" alt="image" src="https://github.com/user-attachments/assets/4d2df02b-7c66-466f-83eb-b82a2257eee8" />
+
+### Running Nmap
+
+Time to run a full nmap scan and save the results to later use against my domain! I used the below command:
+
+<img width="587" height="105" alt="image" src="https://github.com/user-attachments/assets/15049b59-8530-4f90-bca4-6846a658e6c0" />
+
+The result of this command generated information from all of the hosts, except for the Windows 11 VM. This did not have any open ports.
+
+Looking at the created files, I have a .gnmap, .nmap, and a .xml file. 
 
 
 ## Reflection
