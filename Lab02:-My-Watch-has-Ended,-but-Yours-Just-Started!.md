@@ -249,6 +249,14 @@ idek
 
 :(
 
+### Starting Fresh
+
+Before moving forward, I deleted all the Zeek logs:
+
+And then I cleared all Windows Event Logs:
+
+
+
 ## Reflection
 - had bad time bc lab was for 24.04 while i was on 26.04
 
