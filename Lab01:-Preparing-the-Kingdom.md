@@ -9,8 +9,8 @@ In this lab, we verified access to the GOAD environment, installed and configure
 | Ubuntu                          | 10.2.10.140/24 |
 | Win11                           | 10.2.10.238/24 |
 | Kali                            | 10.2.10.116/24 |
-| SRV-02 (CASTELBLACK)            | 10.2.10.23/24  |
-| SRV-03 (BRAAVOS)                | 10.3.10.154/24 |
+| SRV-02 (CASTELBLACK)            | 10.2.10.22/24  |
+| SRV-03 (BRAAVOS)                | 10.2.10.23/24 |
 | DC-01 (KINGSLANDING)            | 10.2.10.10/24  |
 | DC-02 (WINTERFELL)              | 10.2.10.11/24  |
 | DC-03 (MEEREEN)                 | 10.2.10.12/24  |
