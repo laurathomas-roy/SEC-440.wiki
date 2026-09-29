@@ -269,6 +269,27 @@ The result of this command generated information from all of the hosts, except f
 
 Looking at the created files, I have a .gnmap, .nmap, and a .xml file. 
 
+<img width="1009" height="58" alt="image" src="https://github.com/user-attachments/assets/cadcf1d3-016f-4f85-a9c4-f211a7e3ddcd" />
+
+I was able to analyze the connections made between Kali and Zeek (Ubuntu) using the below command. This was able to capture the SSH traffic created with the scan.
+
+Now, moving back to Windows (DC-01). I checked the following Event Logs again:
+
+##### Network Connections
+
+
+##### Null Sessions
+
+
+
+##### User Enumeration
+
+
+##### Weird User Logon/Logoff
+
+
+##### Other Findings
+
 
 ## Reflection
 - had bad time bc lab was for 24.04 while i was on 26.04
