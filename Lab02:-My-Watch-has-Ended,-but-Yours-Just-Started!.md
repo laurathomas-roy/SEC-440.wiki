@@ -243,11 +243,9 @@ I was unable to find logs of User Enumeration:
 
 <img width="842" height="211" alt="image" src="https://github.com/user-attachments/assets/0d72c57b-ca43-4780-af0e-10a392e0c73a" />
 
-idek
-
 ##### Other Findings
 
-:(
+n/a
 
 ### Starting Fresh
 
@@ -277,22 +275,29 @@ Now, moving back to Windows (DC-01). I checked the following Event Logs again:
 
 ##### Network Connections
 
+I was unable to record any network connections. I am not sure what the reason for this is, as I should be able to see some connections via nmap, but even after restarting this task (clearing event log/zeek and starting over), I was unable to capture any traffic.
+
+<img width="1187" height="199" alt="image" src="https://github.com/user-attachments/assets/56939ab2-b083-433b-98c0-50e0c38d9d9c" />
 
 ##### Null Sessions
 
 There were no records of Null Sessions from DC-01, using the Event ID 4624. I believe this is due to the fact that nmap doesn't create sessions, unlike CrackMapExec.
 
+<img width="1180" height="64" alt="image" src="https://github.com/user-attachments/assets/017ce392-064f-4d5a-a3b0-ca8ac76d59f2" />
+
 ##### User Enumeration
 
+I could not find any instances of User Enumeration. This is due to the fact that nmap was used with the flags -sV and -sC, which do not attempt authentication, rather just run version and service detection.
 
 ##### Weird User Logon/Logoff
 
+I was unable to find any weird user logons or logoffs.
 
 ##### Other Findings
 
+n/a
 
 ## Reflection
-- had bad time bc lab was for 24.04 while i was on 26.04
-
-
-## Traffic Analysis using Zui
+- This lab gave me a very hard time. Initially, I had to completely redo lab01 because I did not notice the document drift for our Ubuntu OS version. The lab instructions were listed for a 24.04 installation of Zeek while i was on 26.04. This completely broke my Ubuntu VM somehow and made me have to redo everything.
+- Another issue I ran into was not being able to get any information from Windows Event Logs. I tried researching countless Powershell commands as well as looked within the physical Windows Event Viewer, and I was not able to access information I assume I should be able to get.
+- Overall, I did learn a lot about Zeek and its ability to collect information via logs! I hope to be able to learn more about Zeek in different settings to see how it would interact with systems within a real enterprise infrastructure.
