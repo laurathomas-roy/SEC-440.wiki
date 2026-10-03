@@ -57,6 +57,33 @@ I am now able to access the Sliver client! Before moving forward, I quickly chec
 With this confirmed, I can continue.
 
 ## Creating and Using Implants
+I will begin by creating my profiles and two different types of implants: sessions and beacons. Profiles will allow me to build implants much easier, as I can use the profiles as bases.
 
+### Creating Session Implant
+I started by creating the profile that I needed using the command below:
+
+<img width="880" height="98" alt="image" src="https://github.com/user-attachments/assets/e245a55a-08ac-4775-882d-4dd88f57a527" />
+
+Now, I created my beacon profile:
+
+<img width="889" height="106" alt="image" src="https://github.com/user-attachments/assets/3957c1a7-f803-4ede-bf09-24bd3b783248" />
+
+> seconds is the duration to connect back to the C2 and jitter randomizes the call back to home!
+
+Below shows the successful creation of my two profiles!
+
+<img width="1137" height="142" alt="image" src="https://github.com/user-attachments/assets/2c0aff30-cd99-49eb-b37c-297f5bf2ac98" />
+
+### Generating Implants & Starting a Web Server
+
+I used the below commands to generate a session and beacon implant:
+
+<img width="688" height="222" alt="image" src="https://github.com/user-attachments/assets/2bf3539d-e10d-4fe1-822e-5d1788660b56" />
+
+Before I host them to be used, I navigated to the `~/Public` directory and check the type of the implants I just created:
+
+<img width="612" height="75" alt="image" src="https://github.com/user-attachments/assets/53a16cf4-f010-48c7-97cb-746eb4a2b1ae" />
+
+As shown, they are both Windows executables!
 
 ## Reflection
