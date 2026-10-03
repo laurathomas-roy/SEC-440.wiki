@@ -271,6 +271,8 @@ Looking at the created files, I have a .gnmap, .nmap, and a .xml file.
 
 I was able to analyze the connections made between Kali and Zeek (Ubuntu) using the below command. This was able to capture the SSH traffic created with the scan.
 
+<img width="1087" height="61" alt="image" src="https://github.com/user-attachments/assets/410c79ab-a7e1-4a3d-9f12-18a3f5b6255f" />
+
 Now, moving back to Windows (DC-01). I checked the following Event Logs again:
 
 ##### Network Connections
