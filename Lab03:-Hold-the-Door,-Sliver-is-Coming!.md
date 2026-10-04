@@ -174,5 +174,153 @@ To confirm that the PPID spoofing worked, I went to my Windows 11 VM and checked
 
 It can be seen that my process of choice, `calc.exe`, is running with a parent process of `explorer.exe`!
 
+### Detection with Sysmon
+
+To detect PPID spoofing, I can configure Sysmon to log ProcessCreate events and monitor for anomalies in the ParentProcessId field. Detecting PPID spoofing using Sysmon can be tricky because Sysmon does not directly log the PPID (Parent Process ID) in a straightforward way. However, I can configure Sysmon to log ProcessCreate events and analyze the ParentProcessId field to detect anomalies:
+
+<img width="901" height="304" alt="image" src="https://github.com/user-attachments/assets/07e02588-ed65-4def-a0cc-b2174eeda30f" />
+
+After this, I applied the configuration settings:
+
+<img width="787" height="248" alt="image" src="https://github.com/user-attachments/assets/33a0e4ea-d153-46cd-94e1-684c4bac84c4" />
+
+### Analyze Sysmon Logs for PPID Spoofing
+
+Now that Sysmon is configured, I can analyze the logs to detect PPID spoofing. Below are the main things to look for:
+
+- **Unexpected Parent Processes:** Look for processes with unusual parent processes. For example, if mspaint.exe is spawned by a non-standard parent (e.g., cmd.exe instead of explorer.exe), it could indicate PPID spoofing.
+
+- **Anomalies in Parent-Child Relationships:** Investigate processes where the parent process does not typically spawn the child process. For example, explorer.exe is a common parent for user-initiated applications like mspaint.exe. If mspaint.exe is spawned by svchost.exe, it could be suspicious.
+
+- **Detecting PPID Spoofing:** To detect PPID spoofing, you need to have a good Baseline of Normal Behavior:
+> Understand the typical parent-child relationships on your system. For example:
+
+> explorer.exe often spawns user-initiated applications like mspaint.exe, notepad.exe, etc.
+
+> svchost.exe or services.exe typically spawns system services.
+
+- **Identify Anomalies:** Look for processes where the parent process does not match the expected behavior. For example:
+> If mspaint.exe is spawned by cmd.exe or powershell.exe, it could indicate PPID spoofing.
+
+> If a system service is spawned by explorer.exe, it could be suspicious.
+
+Now, I am going to repeat my process and spoof notepad.exe to run out of svchost.exe. I first checked the running processes again:
+
+<img width="401" height="181" alt="image" src="https://github.com/user-attachments/assets/ace23d07-0526-43d9-a982-fdbc0eca94f7" />
+
+Using this instance of svchost.exe (PID 164), I ran the PPID spoofing technique:
+
+<img width="723" height="107" alt="image" src="https://github.com/user-attachments/assets/5f8c0fbb-026b-4bda-b3a3-67a32a51e999" />
+
+<img width="773" height="635" alt="image" src="https://github.com/user-attachments/assets/63fe5526-7fd1-4294-805f-eeaeb803f720" />
+
+...and it didn't work with notepad.exe:( I tried again with calc.exe and it worked first try:
+
+<img width="708" height="78" alt="image" src="https://github.com/user-attachments/assets/6ec9108b-ef8b-4b47-bb8b-9838681184fc" />
+
+<img width="476" height="80" alt="image" src="https://github.com/user-attachments/assets/ab1c0aff-1564-48ce-b63b-3d2031aeb3ad" />
+
+# I am not sure how to see if my Sysmon config file is logging this :(
+
+I believe this is my calculator instance via Sysmon logs:
+
+<img width="811" height="358" alt="image" src="https://github.com/user-attachments/assets/e62c936a-0297-4364-9826-41beca7ce6c1" />
+
+Now, I tried running the following command:
+
+<img width="505" height="151" alt="image" src="https://github.com/user-attachments/assets/5317e2ad-3fb3-411c-b6d8-e9fa2e8a5be3" />
+
+This might be the command, I could not find the parameters within Sysmon:
+
+<img width="618" height="489" alt="image" src="https://github.com/user-attachments/assets/9e16c309-265d-4140-a022-b39e888595cb" />
+
+## Enable Command Line Auditing
+
+To enable Command Line Process Auditing from the command line, I did the following tasks below. This will allow `Event ID 4688 (A new process has been created)` logs full command-line detail for processes.
+
+### Enable Process Command Line Auditing via AuditPol
+
+I ran the following command as Administrator:
+
+<img width="782" height="70" alt="image" src="https://github.com/user-attachments/assets/6ae70cad-e0e5-43b8-a386-6895a77fb26f" />
+
+This enables the logging of Event ID 4688.
+
+### Enable Command Line Logging via Group Policy (Registry)
+
+By default, Event ID 4688 doesn't capture the full command line. To enable it, I modified the registry:
+
+<img width="960" height="88" alt="image" src="https://github.com/user-attachments/assets/dfe9f8a4-ea94-48e1-bf48-4a829c50c330" />
+
+This ensures command-line arguments are included in Event ID 4688 logs.
+
+### Verify the Configuration
+
+To check if Process Creation Auditing is enabled, run:
+
+<img width="525" height="83" alt="image" src="https://github.com/user-attachments/assets/567a6dd0-dcee-49ca-bdda-badf72e1f367" />
+
+To verify the command line logging registry setting:
+
+<img width="962" height="90" alt="image" src="https://github.com/user-attachments/assets/d83102d2-187f-463d-a37f-d715eb93e466" />
+
+Both returned the expected outputs!
+
+### Apply Group Policy Update
+
+I applied the Group Policy refresh to apply the change immediately without a restart!
+
+<img width="405" height="107" alt="image" src="https://github.com/user-attachments/assets/5414aeab-2368-4006-9a7b-2e994d40b667" />
+
+### Test Logging
+
+I tested by creating a process again:
+
+<img width="912" height="324" alt="image" src="https://github.com/user-attachments/assets/3949718f-81f2-46ad-b923-d4a6866dc9bc" />
+
+<img width="526" height="220" alt="image" src="https://github.com/user-attachments/assets/e80189cc-6b9b-4cd6-b319-40d0aaeb8101" />
+
+I can now see the Command Line Parameters!
+
+I am going to exclude `procexp64.exe` from Sysmon before moving on. I did this by changing my sysmonconfig.xml config:
+
+<img width="699" height="83" alt="image" src="https://github.com/user-attachments/assets/6bb0415c-f0c4-4219-accf-2c1e982c868b" />
+
+I made sure to apply it using the `sysmon -c sysmonconfig.xml` command.
+
+## Process Injection
+
+Now to try different process injection techniques :)
+
+### Uploading the Beacon Implant
+
+Before starting, I uploaded the `beacon.exe` file to the target and named it `OneDrive.exe`. I did this using the below command in Sliver:
+
+<img width="889" height="94" alt="image" src="https://github.com/user-attachments/assets/6703d10f-a51b-4f8f-978b-2c482076885e" />
+
+<img width="400" height="97" alt="image" src="https://github.com/user-attachments/assets/6f280602-7d4c-463e-b0a8-8890a722dcd0" />
+
+We uploaded the `beacon.exe` file to the Public directory so that it can be used across users, not just on the current user.
+
+### Migrate and Run
+
+Now that the beacon is ready, I first migrated to another process and executed to my OneDrive.exe from there. I did this as so:
+
+<img width="455" height="143" alt="image" src="https://github.com/user-attachments/assets/5b01d66d-4ab2-471d-9a9f-89513d07748a" />
+
+<img width="984" height="261" alt="image" src="https://github.com/user-attachments/assets/3e8c0764-996f-4bf4-a4c9-aa555382a6de" />
+
+<img width="595" height="123" alt="image" src="https://github.com/user-attachments/assets/6c5847ab-80ff-4f09-a97a-9a8a63d7da80" />
+
+I now need to change to the new session using the `use` command. After this is done, I launched the new `OneDrive.exe` from the new process migrated to. I can see this process within Process Explorer!
+
+<img width="710" height="58" alt="image" src="https://github.com/user-attachments/assets/0da78059-eb2c-47db-adc2-e78d111c3479" />
+
+<img width="695" height="399" alt="image" src="https://github.com/user-attachments/assets/2ed99e0b-8707-4a73-ac16-52eb8e5a3b5c" />
+
+I had no difficulty migrating to running in session -1 and migrating to the process. I am not sure if I was supposed to run into issues doing this.
+
+<img width="986" height="237" alt="image" src="https://github.com/user-attachments/assets/e35496e1-9c91-4148-ab34-245c1e5ec03b" />
+
 
 ## Reflection
