@@ -322,5 +322,12 @@ I had no difficulty migrating to running in session -1 and migrating to the proc
 
 <img width="986" height="237" alt="image" src="https://github.com/user-attachments/assets/e35496e1-9c91-4148-ab34-245c1e5ec03b" />
 
+<img width="561" height="338" alt="image" src="https://github.com/user-attachments/assets/99d77af8-1bf1-4d71-a698-f4be2942753f" />
 
 ## Reflection
+
+It is a bit hard to wrap my head around exactly what a session is in terms to Windows, but from my broad understanding, it seems to be a kernel object that shares resources between a group of processes. Sessions are usually created via remote or local interactive logon. A process is part of a session and cannot change sessions (technically). 
+
+Overall, this lab was extremely insightful! I learned a lot about the process of utilizing Sliver C2 and hope to continue to use this tool more! As always, one of the greatest challenges of the lab was getting Windows to work well with me, as I always find it difficult to find information, such as through Windows Event Logs/Sysmon. I also could not get seatbelt to work at all for me, but that is something I will hopefully work on more in the future labs. 
+
+In terms of what went well, being able to spoof PIDs and PPIDs was extremely simple and very cool to be able to see in real time on my Windows 11 VM! Lastly, Sliver configuration and setup was very simple and straightforward.
