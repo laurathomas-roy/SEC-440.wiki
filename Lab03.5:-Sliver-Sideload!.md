@@ -78,13 +78,29 @@ I also made sure that my Windows chisel is a PE executable file and not a DLL:
 
 And lastly, I ran the following code on my Sliver client:
 
+<img width="907" height="67" alt="image" src="https://github.com/user-attachments/assets/50f1f59b-a7f0-41d2-8605-a122f2c8eee0" />
 
+I am able to see a proper connection from the client!
 
+<img width="860" height="143" alt="image" src="https://github.com/user-attachments/assets/7bce013f-5880-476b-bf6a-650d56e27202" />
 
+I am now going to investigate Sysmon for the process injection. From Sysmon, I analyzed the same four Event IDs. Below show my findings.
 
+**Event ID 3:** I am able to see my network connection from chisel via my Kali IP on port 8000!
 
+<img width="460" height="287" alt="image" src="https://github.com/user-attachments/assets/b0be9412-6377-417f-af1c-5ecc5758cae3" />
 
+As well as this, I can see network connections via port 443 from my Windows 11 VM:
+
+<img width="554" height="278" alt="image" src="https://github.com/user-attachments/assets/5ec641ef-47ff-429b-9246-17da5566a65c" />
+
+Unfortunately, this appears to be all I could find of interest through the logs.
+
+I believe the process where the executable was injected is the Notepad, as seen here:
+
+<img width="566" height="264" alt="image" src="https://github.com/user-attachments/assets/a024f3ef-7d46-45a6-94d3-4e6dea1486eb" />
 
 
 ## Reflection
 
+This lab was pretty interesting. It started out very well, as I was able to complete the first DLL section quite easily, with mild troubleshooting. It was really amazing to be able to watch my systems interact with one another, especially being able to prompt something on my Windows VM and be able to steal credentials with ease. I also really enjoyed being able to analyze this in Sysmon through the events that were logged. However, the event logs were very hard to parse through, especially with the Event ID 10 having tens of thousands of results. Chisel was also very hard to use for me, and I am not sure of my result with it. To improve, I want to find a better way to parse through my logs (especially Event ID 10....) so I am not stuck looking for specific events for hours. Overall though, this lab was really cool and I enjoyed picking up some new tools!
