@@ -46,7 +46,27 @@ Lastly, **Event ID 13** represents registry value modifications (RegistryEvent).
 
 <img width="1049" height="322" alt="image" src="https://github.com/user-attachments/assets/e4025717-7b29-4347-8a46-22b58a77c667" />
 
-As it can be seen, the DLL was injected into Notepad.exe. As well as this, the source and destination IP addresses are 
+As it can be seen, the DLL was injected into Notepad.exe. As well as this, the source and destination IP addresses are also listed, although there is a solid chance that these are just from the Chrome process that is running. Below is the output seen on the Sliver client after the command is executed:
+
+<img width="837" height="108" alt="image" src="https://github.com/user-attachments/assets/17a1f786-f1b6-4add-9011-62efc5a0f5a1" />
+
+> for some reason, the default prompt did not show the passwords typed. when I added different options, I could then see the password attempts:
+
+<img width="1169" height="107" alt="image" src="https://github.com/user-attachments/assets/f89de4f1-e6da-49ae-97c8-9cb755ed678f" />
+
+Below shows injecting the process into `msedge.exe` with the command used:
+
+<img width="625" height="318" alt="image" src="https://github.com/user-attachments/assets/739041b7-9160-446e-a214-c37b1d31e20b" />
+
+<img width="1261" height="169" alt="image" src="https://github.com/user-attachments/assets/734a1ddb-8f53-4dd4-b104-9a01a105175c" />
+
+Lastly, I will check the sideload options to inject the DLL into a different process, as well as spoof its parent PID. At the current moment, I am unable to spoof the PPID visibly on the Event Viewer. Going to ask about this to professor. Here is the command I used and the output from the execution:
+
+<img width="1256" height="127" alt="image" src="https://github.com/user-attachments/assets/679200f3-d563-4e17-8e8e-f923a32bbb65" />
+
+
+
+
 
 
 ## Reflection
