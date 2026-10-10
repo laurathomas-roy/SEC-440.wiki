@@ -26,9 +26,27 @@ The below screenshot shows the result of running the command, as seen on my Wind
 
 The `sideload` command loads and executes a shared object, such as a DLL, in a remote process. The `--entry-point` flag used gives the entry point for the DLL. The `2` within the command tells to only prompt for the user credentials twice before quitting.
 
-Now, I navigated to the `Applications and Services Logs -> Microsoft -> Windows -> Sysmon -> Operational`. 
+Now, I navigated to the `Applications and Services Logs -> Microsoft -> Windows -> Sysmon -> Operational`. I specifically looked at the `Event ID 8, 10, 3, and 13` to try and understand what the execution did.
 
+**Event ID 8** pertains to a Remote Thread being detected (CreateRemoteThread detected). This is used when malware injects code and hides in other processes. I am able to find the source and target processes, which can be seen in the event below. From this, I can see that `implant.exe` is creating a thread within `Notepad.exe`:
 
+<img width="1019" height="307" alt="image" src="https://github.com/user-attachments/assets/572b9a81-a123-4d2a-87cf-7c9e145e7230" />
+
+**Event ID 10** pertains to process access (ProcessAccess). This event logs when a process opens another process. This can potentially mean the presence of hacking tools which read memory contents of processes, such as Local Security Authority (lsass.exe) for credential stealing. Here, I can see that `procexp64.exe` accessed `CredentialUIBroker.exe`:
+
+<img width="1017" height="362" alt="image" src="https://github.com/user-attachments/assets/32ff2e3f-3b3c-459f-a3f3-f4c204218898" />
+
+**Event ID 3** is network connection detection (NetworkConnect). This logs TCP/UDP connections on the workstation, showing the ProcessID and ProcessGUID. I am also able to see source and destination IP addresses and port numbers. Below is the event I have in my Event Viewer:
+
+<img width="558" height="485" alt="image" src="https://github.com/user-attachments/assets/95eaa843-e442-4ae7-b4b0-c1de66c61bc8" />
+
+Lastly, **Event ID 13** represents registry value modifications (RegistryEvent). It records the written value for DWORD and QWORD. Below are the modifications made on my VM that I found most interesting:
+
+<img width="996" height="327" alt="image" src="https://github.com/user-attachments/assets/cd99eb5a-6f02-4a04-b973-b356ee0ad2f9" />
+
+<img width="1049" height="322" alt="image" src="https://github.com/user-attachments/assets/e4025717-7b29-4347-8a46-22b58a77c667" />
+
+As it can be seen, the DLL was injected into Notepad.exe. As well as this, the source and destination IP addresses are 
 
 
 ## Reflection
