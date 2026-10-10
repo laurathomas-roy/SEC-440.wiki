@@ -64,6 +64,23 @@ Lastly, I will check the sideload options to inject the DLL into a different pro
 
 <img width="1256" height="127" alt="image" src="https://github.com/user-attachments/assets/679200f3-d563-4e17-8e8e-f923a32bbb65" />
 
+## Run an executable using sideload
+
+Now, I will set up `chisel` to set up a SOCKS proxy into the target network. A `SOCKS proxy` is a proxy server that routes network traffic using the Socket Secure (SOCKS) protocol. It has the ability of hiding your IP address and has the ability to handle traffic from almost any protocol. `Chisel` is a TCP/UDP tunnel over HTTP and secured by SSH. They will work together by Chisel creating a tunnel between the client and server. Using the SOCKS mode, the server will listen on a port and forwards the traffic accordingly to the host. A client will connect and open a SOCKS proxy, routing traffic through the tunnel.
+
+On my Kali machine, I downloaded the Linux Chisel and Windows Chisel. From there, I launched the chisel Linux binary on my C2 server:
+
+<img width="682" height="105" alt="image" src="https://github.com/user-attachments/assets/ec30f50d-c017-4e76-9b0b-24117fb41a93" />
+
+I also made sure that my Windows chisel is a PE executable file and not a DLL:
+
+<img width="806" height="70" alt="image" src="https://github.com/user-attachments/assets/c761a44b-aa69-49af-8c5a-94f2e27749a7" />
+
+And lastly, I ran the following code on my Sliver client:
+
+
+
+
 
 
 
