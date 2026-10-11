@@ -4,3 +4,4 @@ Welcome to the SEC-440 wiki!
 - [[Lab02: My Watch has Ended, but Yours Just Started!]]
 - [[Lab03: Hold the Door, Sliver is Coming!]]
 - [[Lab03.5: Sliver-Sideload!]]
+- [[Lab04: Art of the Dragon]]
