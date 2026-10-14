@@ -50,21 +50,32 @@ I opened a command prompt window and pinged the `remotesrv.lab` domain. I made s
 
 > A malicious script downloads a DLL from an attacker’s server and injects it into an unknown process. I need to determine **the location of the downloaded DLL, which process it was injected into, any interesting keywords found inside the injected DLL, and how to remove the injected DLL.**
 
-#### Run the Attack Simulation
-
-I downloaded and executed `RemoteDLLInjection.exe` on the victim machine.
-
---------------------------------
-
 #### Find the Downloaded DLL Using Sysmon
 
-Navigating to Event Viewer and to the Sysmon -> Operational Logs, I looked at the following events:
+I downloaded and executed `RemoteDLLInjection.exe` on the victim machine. Navigating to Event Viewer and to the Sysmon -> Operational Logs, I looked at the following events:
 
-**Event ID 11 (FileCreate)**:
+**Event ID 11 (FileCreate)**: Below shows the file creation event, including the filename as `Dll1.dll` with the file path as `C:\Windows\Temp\Dll1.dll`:
 
-**Event ID 8 (CreateRemoteThread)**:
+<img width="504" height="211" alt="image" src="https://github.com/user-attachments/assets/6c7d0b53-041f-4d17-ba5d-31fe5fd9fbbe" />
+
+**Event ID 8 (CreateRemoteThread)**: Below shows remote thread creation events, with the source process and the target process (explorer.exe, PID 5792):
+
+<img width="456" height="304" alt="image" src="https://github.com/user-attachments/assets/bcf167c5-2b44-4c10-a939-2eda87c683d3" />
 
 **Parent Processes and Related Sysmon Events**:
+
+<img width="784" height="238" alt="image" src="https://github.com/user-attachments/assets/bd911ff9-ece8-4e92-af3c-7c6d55ba5fd9" />
+
+---
+
+<img width="484" height="236" alt="image" src="https://github.com/user-attachments/assets/05e374d0-5ef8-4f4d-91cf-64292803ce6d" />
+
+---
+
+<img width="708" height="405" alt="image" src="https://github.com/user-attachments/assets/ea859a82-2125-41cc-8418-273261568a72" />
+
+<img width="331" height="80" alt="image" src="https://github.com/user-attachments/assets/f620efbc-392c-4570-a3e5-574b97c14a97" />
+
 
 #### Identify the Injected Process
 
