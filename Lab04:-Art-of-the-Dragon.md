@@ -87,5 +87,9 @@ I then searched the output file (dlls.txt) for the DLL name:
 
 `type dlls.txt | findstr /i "name.dll"`
 
-> Note: the process that is injected into is
+> Note: the process that it is injected into is
+
+------------------------
+
+Next, I will use Process Explorer to 
 
