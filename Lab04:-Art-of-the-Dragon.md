@@ -1,6 +1,6 @@
 # Art of the Dragon!
 
-> In this lab, I will learn to
+> In this lab, I will learn to investigate and detect different code injection and remote file execution techniques used by threat actors to evade detection and maintain persistence on a compromised system. The lab consists of multiple tasks designed to provide hands-on experience in analyzing DLL Injection, Remote File Execution, and Remote PE Injection. These techniques are commonly used by adversaries to execute malicious code in the compromised system or within the address space of legitimate processes, making detection and mitigation more challenging.
 
 #### Requirements
 
@@ -18,23 +18,25 @@ This first part of the lab will focus on setting up the lab environment to simul
 
 On my Windows 11 VM, I extracted the provided tools to a working directory, leaving me with five files:
 
-----------------------------------
+<img width="710" height="310" alt="image" src="https://github.com/user-attachments/assets/c9a8b31a-92ac-45c8-8149-0f4b114920c9" />
 
 #### Setup HTTP Server on Kali
 
 On Kali, I copied the files into a serving directory. I used `/home/kali/Public`. I made sure that `Dll1.dll` was also in this folder.
 
-----------------------------------
+<img width="543" height="288" alt="image" src="https://github.com/user-attachments/assets/d8e34738-7e2f-42c4-adfd-51e5898c3be0" />
 
 On Kali, I started a simple HTTP server:
 
 `sudo systemctl start apache2 && sudo systemctl status apache2`
 
+<img width="765" height="318" alt="image" src="https://github.com/user-attachments/assets/a4784233-c51b-489e-b87d-cc89a3fb69d0" />
+
 #### Modify Windows Host File
 
 To simulate an attacker's infrastructure, I modified the Windows `hosts` file. Opening notepad as an Administrator, I opened `C:\Windows\System32\drivers\etc\hosts` and added the following line at the end of the file (the IP address is the Kali IP address):
 
----------------------------------
+<img width="486" height="128" alt="image" src="https://github.com/user-attachments/assets/6d7a4517-2561-4caa-a3fa-162825acfda4" />
 
 I saved and closed the file once the line has been added!
 
@@ -42,7 +44,7 @@ I saved and closed the file once the line has been added!
 
 I opened a command prompt window and pinged the `remotesrv.lab` domain. I made sure the domain was reachable before proceeding:
 
----------------------------------
+<img width="535" height="209" alt="image" src="https://github.com/user-attachments/assets/97532be8-3de7-4f5b-bf8a-3584edaf4012" />
 
 ## DLL Injection Investigation
 
@@ -61,4 +63,18 @@ Navigating to Event Viewer and to the Sysmon -> Operational Logs, I looked at th
 **Event ID 11 (FileCreate)**:
 
 **Event ID 8 (CreateRemoteThread)**:
+
+**Parent Processes and Related Sysmon Events**:
+
+#### Identify the Injected Process
+
+From a command prompt, I ran ListDLLs from SysInternals:
+
+`listdlls64.exe > dlls.txt`
+
+I then searched the output file (dlls.txt) for the DLL name:
+
+`type dlls.txt | findstr /i "name.dll"`
+
+> Note: the process that is injected into is
 
