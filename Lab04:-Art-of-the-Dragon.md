@@ -76,7 +76,6 @@ I downloaded and executed `RemoteDLLInjection.exe` on the victim machine. Naviga
 
 <img width="331" height="80" alt="image" src="https://github.com/user-attachments/assets/f620efbc-392c-4570-a3e5-574b97c14a97" />
 
-
 #### Identify the Injected Process
 
 From a command prompt, I ran ListDLLs from SysInternals:
@@ -85,11 +84,23 @@ From a command prompt, I ran ListDLLs from SysInternals:
 
 I then searched the output file (dlls.txt) for the DLL name:
 
-`type dlls.txt | findstr /i "name.dll"`
+`type dlls.txt | findstr /i "Dll1.dll"`
 
-> Note: the process that it is injected into is
+At this step, I ran into trouble finding the targeted DLL. I tried running the DLL again twice, but it did not persist long enough for me to examine its existence within the process. This problem is the same for the next two deliverables, asking to confirm process injection via Process Explorer and via unloading.
 
-------------------------
+## Remote File Execution (Sliver C2 Client)
 
-Next, I will use Process Explorer to 
+For this task, a downloader (`RemoteFileExecution.exe`) will retrieve and execute a **Sliver C2 client** (`runme.exe`). I will need to:
+
+* Make a copy of my implant.exe, name it runme.exe and make sure it's hosted by my web server:
+
+
+* Identify the origin of `runme.exe`:
+
+
+* Find how it was executed:
+
+
+
+
 
