@@ -90,9 +90,31 @@ At this step, I ran into trouble finding the targeted DLL. I tried running the D
 
 ## Remote File Execution (Sliver C2 Client)
 
-For this task, a downloader (`RemoteFileExecution.exe`) will retrieve and execute a **Sliver C2 client** (`runme.exe`). I will need to:
+For this task, a downloader (`RemoteFileExecution.exe`) will retrieve and execute a **Sliver C2 client** (`runme.exe`). I made a copy of my implant.exe, named it runme.exe and made sure it's hosted by my web server. Next, I ran the attack simulation, executing `RemoteFileExecution.exe` on the victim machine as Administrator:
 
-* Make a copy of my implant.exe, name it runme.exe and make sure it's hosted by my web server:
+<img width="620" height="541" alt="image" src="https://github.com/user-attachments/assets/f98be8e2-345b-494d-b121-09b36af73162" />
+
+After running this, I found several logs via Event Viewer. I was first able to see a network connection to `10.2.10.116`, which is my `remotesrv.lab`. **Event ID 3** is able to show this Network Connection: 
+
+<img width="868" height="520" alt="image" src="https://github.com/user-attachments/assets/35b5785c-9f19-4a93-83b0-77f6d4329cf5" />
+
+
+Next, **Event ID 1** (ProcessCreate) was able to show me the execution of `runme.exe`:
+
+<img width="997" height="536" alt="image" src="https://github.com/user-attachments/assets/472dd047-8e70-46bd-a159-dfc3b031caf5" />
+
+Now, to check the running process:
+
+<img width="895" height="232" alt="image" src="https://github.com/user-attachments/assets/2b285439-cfae-4d6a-b0e2-6c80f6d8080c" />
+
+After this, I checked network connections using TCPView from SysInternals:
+
+<img width="1524" height="245" alt="image" src="https://github.com/user-attachments/assets/d2719b02-e29a-41c3-8d93-c61ee452ef18" />
+
+Lastly, I investigated registry persistence via Regedit:
+
+
+
 
 
 * Identify the origin of `runme.exe`:
