@@ -98,6 +98,7 @@ After running this, I found several logs via Event Viewer. I was first able to s
 
 <img width="868" height="520" alt="image" src="https://github.com/user-attachments/assets/35b5785c-9f19-4a93-83b0-77f6d4329cf5" />
 
+<img width="629" height="232" alt="image" src="https://github.com/user-attachments/assets/7078bb1c-39ce-4805-bb7a-cb5a970972e6" />
 
 Next, **Event ID 1** (ProcessCreate) was able to show me the execution of `runme.exe`:
 
@@ -113,16 +114,46 @@ After this, I checked network connections using TCPView from SysInternals:
 
 Lastly, I investigated registry persistence via Regedit:
 
+<img width="742" height="287" alt="image" src="https://github.com/user-attachments/assets/d8b2fd84-7ffc-48ab-8eb3-8b0ee55c494f" />
 
+It appears to not have registry persistence. To test this, I restarted my VM and checked if the executable had persisted and reopened upon startup. It did not:
 
+<img width="1570" height="223" alt="image" src="https://github.com/user-attachments/assets/1f95b438-5b17-4b8c-bcaa-6f833b3ae053" />
 
+## Remote PE Injection
 
-* Identify the origin of `runme.exe`:
+A downloader `PE_Injection.exe` executes a **fully in-memory PE**, whic hwill continuously spawn a message box. First, I ran the attack simulation by executing `PE_Injection.exe` on my victim machine. I am met with the following text box, confirming execution:
 
+<img width="526" height="212" alt="image" src="https://github.com/user-attachments/assets/449b39a0-a88d-44ea-91ea-6dbb99b57de0" />
 
-* Find how it was executed:
+Next, I moved to Sysmon to view the events, specifically **Event ID 8** (CreateRemoteThread).
 
+<img width="965" height="514" alt="image" src="https://github.com/user-attachments/assets/5589badb-cacf-422e-bd8b-4ac7dbf26507" />
 
+I was also able to find its parent process via **Event ID 1** (ProcessCreate):
 
+<img width="977" height="577" alt="image" src="https://github.com/user-attachments/assets/cef3fcb1-58b0-4f95-ab57-3c7b813830bb" />
 
+After viewing the Sysmon events, I navigated to Process Explorer. I was not able to examine any of the strings from the message box within the Strings tab of the process properties.
 
+<img width="808" height="570" alt="image" src="https://github.com/user-attachments/assets/6e085a92-d7fe-4ff7-ad8a-9fe2dd93f2c8" />
+
+I was, however, able to find the correlating thread in which was created by the executable:
+
+<img width="601" height="64" alt="image" src="https://github.com/user-attachments/assets/a3fe68d3-091d-4dbf-8082-687338fa9204" />
+
+<img width="570" height="257" alt="image" src="https://github.com/user-attachments/assets/e18b4d0d-5da2-4a1d-aa37-7776889d94b7" />
+
+Dumping the memory for analysis (once again) provided no results:
+
+<img width="1062" height="117" alt="image" src="https://github.com/user-attachments/assets/b7ba5bd0-5195-465a-a916-ada5ff53a212" />
+
+I used Process Explorer to dump the memory of `explorer.exe` And ran the following command to find any strings in the message box in the dumped memory:
+
+<img width="1486" height="219" alt="image" src="https://github.com/user-attachments/assets/734970e7-3634-4320-8b8a-533c2e7c1467" />
+
+As shown, nothing was found:(
+
+## Reflection
+
+For this lab, I was a bit frustrated how many issues I ran into. For example, both the RemoteDLLExecution.exe and PE_Injection.exe provided different outcomes than expected and I did not get to complete the lab as was expected. I feel like this inhibited my learning by not really being able to examine the root cause and effects of the process executions. Besides this, however, I really enjoyed being able to incorporate new and different tools into my examination, such as Process Hacker and Sysmon Tools. I overall got to get more comfortable with the Event Viewer, as while I was not able to view all of the tasks within the lab, I could see all of the related Events.
