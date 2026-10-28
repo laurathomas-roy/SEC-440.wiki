@@ -91,4 +91,24 @@ PsExec is a security concern for a few reasons. It provides remote command execu
 
 For this lab, I will be utilizing two Windows VMs, an Attacker and a Target. I am going to use DC01 as the attacker and my Win11 VM as the target, as I did last section. 
 
-### Using PsEcec for Remote Command Execution
+### Using PsExec for Remote Command Execution
+
+I attempted multiple times to run the necessary commands to use PsExec for Remote Command Execution. However, I was met with `access is denied` errors repeatedly, despite troubleshooting steps. A lot of students ran into issues with this, and I attempted similar techniques they did to get my command working. I tried authenticating to the remote machine's IPC share:
+
+<img width="705" height="137" alt="image" src="https://github.com/user-attachments/assets/b698868c-04fa-41fc-9d2c-4d1186cba977" />
+
+While it did authenticate successfully, I was not able to run psexec still:
+
+<img width="679" height="419" alt="image" src="https://github.com/user-attachments/assets/91dcd262-47d7-4056-81fa-f11bc3c67992" />
+
+As seen above, I also tried several flags, such as the `-s` flag, which logs in as SYSTEM. I also tried to accept the EULA to bypass any odd authentication issues. Unfortunately after trying to run the command against Win11, DC02, and DC03, I was unable to successfully complete this portion.
+
+Despite not being able to successfully run the PsExec command, I looked around for any signs that the command was attempted. I was able to find a Sysmon log for PowerShell, but it does not point to my attempt being the PowerShell process:
+
+<img width="939" height="629" alt="image" src="https://github.com/user-attachments/assets/dd54812a-aa10-4161-865a-05e8f5a84d7c" />
+
+In conclusion, PsExec is a very powerful tool, but it is commonly miused by attackers. Detecting PsExec activity requires monitoring Event Logs and Sysmon. Hardening strategies can prevent unauthorized PsExec execution.
+
+## Reflection
+
+I learned a lot from this lab about Named Pipes. Being able to execute a named pipe so easily with the client and host put into perspective how easy it would be for an adversary to take advantage of such a technique using one simple command execution. The first half of the lab, the section focused on Named Pipes, went very well for me and the only problem I ran into was authentication issues with my user accounts. However, the problem was solved when I switched to my named Administrator user, ltho. The second half of the lab, however, is where I ran into many problems and I was unable to complete the second half. I communicated with the professor heavily through my troubleshooting process in class, and working through solutions from them and classmates did not prove to be successful in the end. I believe the errors I was receiving may be due to the structure of the DC servers and the instability that DC02 has been facing across the classes.
