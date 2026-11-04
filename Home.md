@@ -6,3 +6,4 @@ Welcome to the SEC-440 wiki!
 - [[Lab03.5: Sliver-Sideload!]]
 - [[Lab04: Art of the Dragon]]
 - [[Lab05: The North Remembers]]
+- [[Lab06: Dracarys Burning Down Attack Vectors!]]
