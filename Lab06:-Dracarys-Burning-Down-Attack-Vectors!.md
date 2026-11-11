@@ -35,3 +35,39 @@ Navigating to my working directory, I made a directory called `threats`. I copie
 <img width="878" height="584" alt="image" src="https://github.com/user-attachments/assets/e05b0c4a-8fc5-45d4-b16d-e95aeeba3adc" />
 
 ### Generating YARA Rules
+
+I now utilized yarGen to analyze the executables, generating a `yargen_rules.yar` file. This command sets `tools/` as the target directory and outputs the generated rules into a new file:
+
+<img width="1004" height="572" alt="image" src="https://github.com/user-attachments/assets/471bfdc1-96c1-48e0-aed3-f3ec82038953" />
+
+After waiting a little bit for the generation to occur, I am able to see a populated `yargen_rules.yar` file with rules!
+
+-----------------
+
+### Verifying the Generated YARA Rules
+
+Now that I have a set of YARA rules, I want to check that they cover rules for the injects of previous labs that we have done. Looking closer into the file, I was able to find several examples of this! Here are examples from --------- and ---------------:
+
+---------------------------
+
+Now, I am going to test the rules against a sample file! If an executable matches a rule, I will see an output indicating a match... and I do!
+
+---------------
+
+## Threat Hunting using YARA
+
+Now that I have generated YARA rules from past executables, I can begin to hunt for malicious files on my Windows system! For this section, I will be utilizing my Win11 VM.
+
+### Downloading and Installing YARA
+
+I started by opening PowerShell as an Administrator. I went to the directory where I wanted to download YARA. I used `C:\Tools` for this. Next, I downloaded the latest YARA release to my Kali VM and shared it with my Windows system using a web server:
+
+---------------
+
+I downloaded the `yara64.exe` to my Windows system using the following command:
+
+-------------------
+
+I lastly verified the installation:
+
+-----------------
