@@ -72,4 +72,30 @@ I downloaded the `yara64.exe` to my Windows system:
 
 I lastly verified the installation:
 
------------------
+<img width="284" height="54" alt="image" src="https://github.com/user-attachments/assets/23a8ed23-63d0-4984-b53a-d73439cdd53c" />
+
+### Copying YARA Rules to the System
+
+Now that I have the YARA rules that I generated, as well as YARA on my Windows VM, I can copy these rules to my system. I copied over the file:
+
+<img width="829" height="209" alt="image" src="https://github.com/user-attachments/assets/7861e38f-2db7-4d7c-a2ca-d49600511453" />
+
+I moved this file to my `C:\Tools` directory.
+
+### Hunt for Malicious Files with YARA
+
+Now, to hunt! I ran YARA against common malware drop locations, including Windows Temp, Pubic Downloads, and all User folders. I lastly specifically ran against `C:\Users\ltho\Downloads\`, as I downloaded `NamedPipeClient.exe` and Simulation Tools here, which has several executables:
+
+<img width="654" height="156" alt="image" src="https://github.com/user-attachments/assets/6559f7ae-d22f-49b2-9f1d-3474694c2f0b" />
+
+After this, I saved the output of this scan, then opened and reviewed the results:
+
+<img width="958" height="212" alt="image" src="https://github.com/user-attachments/assets/cb9dc1d3-fdcc-4ae5-b950-d7a93c01e6ba" />
+
+Since I was able to find malicious files, I want to move these to quarantine:
+
+<img width="710" height="273" alt="image" src="https://github.com/user-attachments/assets/cb4934b7-9aeb-4505-87a5-c0383ad18403" />
+
+Now I have a very efficient way of hunting for malware on my system, and a way to migrate their location to somewhere more secure!
+
+## Threat Hunting Using Velociraptor
