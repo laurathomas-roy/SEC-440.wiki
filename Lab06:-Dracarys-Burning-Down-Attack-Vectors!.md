@@ -42,17 +42,19 @@ I now utilized yarGen to analyze the executables, generating a `yargen_rules.yar
 
 After waiting a little bit for the generation to occur, I am able to see a populated `yargen_rules.yar` file with rules!
 
------------------
+<img width="661" height="353" alt="image" src="https://github.com/user-attachments/assets/f4ab614e-c2c2-40d3-bb26-35f85ed0cb4b" />
 
 ### Verifying the Generated YARA Rules
 
-Now that I have a set of YARA rules, I want to check that they cover rules for the injects of previous labs that we have done. Looking closer into the file, I was able to find several examples of this! Here are examples from --------- and ---------------:
+Now that I have a set of YARA rules, I want to check that they cover rules for the injects of previous labs that we have done. Looking closer into the file, I was able to find several examples of this! Here are examples from NamedPipe and Remote File Execution:
 
----------------------------
+<img width="761" height="217" alt="image" src="https://github.com/user-attachments/assets/f593be3b-44e3-4223-aca4-2b45087f3607" />
+
+<img width="717" height="167" alt="image" src="https://github.com/user-attachments/assets/c4b8dcee-2d50-49ac-bbb8-87e35a24e38c" />
 
 Now, I am going to test the rules against a sample file! If an executable matches a rule, I will see an output indicating a match... and I do!
 
----------------
+<img width="823" height="251" alt="image" src="https://github.com/user-attachments/assets/cb7e06ab-1d16-4000-9d10-f60328788337" />
 
 ## Threat Hunting using YARA
 
@@ -62,11 +64,11 @@ Now that I have generated YARA rules from past executables, I can begin to hunt 
 
 I started by opening PowerShell as an Administrator. I went to the directory where I wanted to download YARA. I used `C:\Tools` for this. Next, I downloaded the latest YARA release to my Kali VM and shared it with my Windows system using a web server:
 
----------------
+<img width="913" height="159" alt="image" src="https://github.com/user-attachments/assets/02d78fc6-cf2c-4b56-a7da-cb0e112135c0" />
 
-I downloaded the `yara64.exe` to my Windows system using the following command:
+I downloaded the `yara64.exe` to my Windows system:
 
--------------------
+<img width="573" height="223" alt="image" src="https://github.com/user-attachments/assets/7ee383e5-b908-4d9f-88b7-655c8e5fa0fa" />
 
 I lastly verified the installation:
 
