@@ -99,3 +99,5 @@ Since I was able to find malicious files, I want to move these to quarantine:
 Now I have a very efficient way of hunting for malware on my system, and a way to migrate their location to somewhere more secure!
 
 ## Threat Hunting Using Velociraptor
+
+It's time to use Velociraptor!! I am going to utilize it to threat hunt, tracking downloaded files, detecting the use of Sysinternals tools, parsing event logs, analyzing executed applications, and listing running processes to uncover potential security incidents.
