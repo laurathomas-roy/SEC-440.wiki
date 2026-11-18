@@ -102,4 +102,16 @@ Now I have a very efficient way of hunting for malware on my system, and a way t
 
 It's time to use Velociraptor!! I am going to utilize it to threat hunt, tracking downloaded files, detecting the use of Sysinternals tools, parsing event logs, analyzing executed applications, and listing running processes to uncover potential security incidents.
 
-...my Velociraptor is not operational. I went to continue with this portion of the lab, and my Velociraptor web host was no longer accessible. I rolled back my Ubuntu snapshot to pre-Velociraptor install and reinstalled it, eventually being able to pull up my web interface. I spent a few hours trying 
+...my Velociraptor is not operational. I went to continue with this portion of the lab, and my Velociraptor web host was no longer accessible. I rolled back my Ubuntu snapshot to pre-Velociraptor install and reinstalled it, eventually being able to pull up my web interface. I spent a few hours trying to deploy the agent, but the commands I attempted to run were not recognized. After speaking with the professor, we agreed to move on with the labs with the absence of Velociraptor.
+
+For this section, I have done very similar work within the Elastic Stack environment. An example of how I would search for files that were downloaded to the system would be the following:
+
+- I first would navigate to the space containing my system. From there, I would filter by just that hostname.
+- Next, I would find any alerts pertaining to file download events. Within this alert, I can analyze logs in the timeline around the alert spawn time and attempt to detect any specific file events. As well as this, I can open the analyzer and find downloaded files from a specific process!
+- In the case of suspicious process execution and file activity, Elastic has a great selection of alerts that will assist in that hunt for activity.
+
+**This concludes my work for this lab!**
+
+### Reflection
+
+I really enjoyed this lab, as it was really cool to learn more about YARA rules and how to really implement them into threat hunting and searching. I haven't previously worked with YARA rules, so it was definitely a great skillset to learn. It is unfortunate that my Velociraptor was not operational for the latter portion of this lab, but from what I know of Elastic, it would definitely aid a lot in my threat hunting, narrowing down file events, process events, and more.
