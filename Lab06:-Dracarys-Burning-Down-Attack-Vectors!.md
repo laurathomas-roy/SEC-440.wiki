@@ -101,3 +101,5 @@ Now I have a very efficient way of hunting for malware on my system, and a way t
 ## Threat Hunting Using Velociraptor
 
 It's time to use Velociraptor!! I am going to utilize it to threat hunt, tracking downloaded files, detecting the use of Sysinternals tools, parsing event logs, analyzing executed applications, and listing running processes to uncover potential security incidents.
+
+...my Velociraptor is not operational. I went to continue with this portion of the lab, and my Velociraptor web host was no longer accessible. I rolled back my Ubuntu snapshot to pre-Velociraptor install and reinstalled it, eventually being able to pull up my web interface. I spent a few hours trying 
