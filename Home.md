@@ -7,3 +7,4 @@ Welcome to the SEC-440 wiki!
 - [[Lab04: Art of the Dragon]]
 - [[Lab05: The North Remembers]]
 - [[Lab06: Dracarys Burning Down Attack Vectors!]]
+- [[Lab07: A Man with No Face]]
