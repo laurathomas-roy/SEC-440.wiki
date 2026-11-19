@@ -36,7 +36,7 @@ On my victim machine:
 
 <img width="201" height="157" alt="image" src="https://github.com/user-attachments/assets/73aae647-6095-4392-a851-2e038a622e4a" />
 
-### Opening a Website:
+### Opening a Website
 
 I redirected the victim's browser to the Champlain site:
 
@@ -68,7 +68,7 @@ I created a simple text file named `README.txt` and uploaded it to the victim's 
 
 <img width="554" height="243" alt="image" src="https://github.com/user-attachments/assets/7e5e7bed-b928-4ca1-bc21-d83142d12d49" />
 
-## Monitoring the Victim
+### Monitoring the Victim
 
 I enabled Keylogger and typed passwords on the victim's machine:
 
@@ -82,10 +82,23 @@ Next, I utilized the **Remote Desktop** to observe activity:
 
 > terrifying!!
 
-## Process Control
+### Process Control
 
 On the victim machine, I opened an instance of notepad. From Quasar, I terminated the process:
 
 <img width="598" height="368" alt="image" src="https://github.com/user-attachments/assets/4a77a2fa-fd13-40d7-b400-56d89b4ef041" />
 
-## 
+### Open Remote CMD
+
+I executed the following commands:
+
+<img width="692" height="353" alt="image" src="https://github.com/user-attachments/assets/37d87077-cd61-48ef-b024-1448ca40fa66" />
+
+<img width="291" height="196" alt="image" src="https://github.com/user-attachments/assets/4a409f52-c471-4f60-ac20-cb34cf95e6b6" />
+
+### Attempt Privilege Escalation
+
+I lastly used the `Client Management -> Elevate Client Permissions` to elevate my privileges to admin:
+
+<img width="847" height="397" alt="image" src="https://github.com/user-attachments/assets/de8a3b26-ef0d-45eb-a62c-9bf38fb0aae0" />
+
