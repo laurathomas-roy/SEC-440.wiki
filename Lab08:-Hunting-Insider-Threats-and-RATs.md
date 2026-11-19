@@ -4,4 +4,4 @@
 
 ## Setting Up and Configuring the QuasarRAT
 
-On my Threat Actor's Machine (DC01 in my case), I downloaded **QuasarRAT** from Github and followed the configuration steps from [Getting Started](https://github.com/quasar/Quasar/wiki/Getting-Started). After this process, 
+On my Threat Actor's Machine (DC01 in my case), I downloaded **QuasarRAT** from Github and followed the configuration steps from [Getting Started](https://github.com/quasar/Quasar/wiki/Getting-Started). After this process, I downloaded the payload to my victim Windows system (Win11) by copying it over via Google Drive. After transferring `qrat.exe` to my victim, I executed it with regular permissions, not as an administrator.
