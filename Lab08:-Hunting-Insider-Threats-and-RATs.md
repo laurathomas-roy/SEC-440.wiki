@@ -12,4 +12,80 @@ On my Threat Actor's Machine (DC01 in my case), I downloaded **QuasarRAT** from 
 
 Once connected, I can explore **QuasarRAT's functionalities** by playing around with the RAT! I first cleaned up my victim's Sysmon events.
 
-On the Threat Actor's VM, I used the `File Manager` 
+### Uploading Files to the Victim
+
+On the Threat Actor's VM, I used the `File Manager` through Quasar to upload a file to `C:\Users\Public\Documents`:
+
+<img width="995" height="417" alt="image" src="https://github.com/user-attachments/assets/5cd96abd-754f-4514-8720-c54bdcec5e20" />
+
+I could then see that the upload was in progress on my victim, as well as successful!
+
+<img width="402" height="133" alt="image" src="https://github.com/user-attachments/assets/f1070389-29b7-4da5-acbc-b479df533852" />
+
+<img width="569" height="216" alt="image" src="https://github.com/user-attachments/assets/d084451e-889f-48db-a5a4-67ea5450f44a" />
+
+### Trolling the Victim
+
+I sent a message box to the victim:
+
+<img width="819" height="311" alt="image" src="https://github.com/user-attachments/assets/1af53763-1b82-4ac1-b038-1cf0e12966f3" />
+
+<img width="853" height="390" alt="image" src="https://github.com/user-attachments/assets/8bf6c22e-e6b0-4ef8-939b-4dc1779141ac" />
+
+On my victim machine:
+
+<img width="201" height="157" alt="image" src="https://github.com/user-attachments/assets/73aae647-6095-4392-a851-2e038a622e4a" />
+
+### Opening a Website:
+
+I redirected the victim's browser to the Champlain site:
+
+<img width="960" height="302" alt="image" src="https://github.com/user-attachments/assets/ccc57509-f17f-45d3-8f8c-13170445d9b6" />
+
+<img width="858" height="311" alt="image" src="https://github.com/user-attachments/assets/77c4d3fa-5dd0-45a7-932d-dfb1712bfd94" />
+
+On my victim:
+
+<img width="742" height="236" alt="image" src="https://github.com/user-attachments/assets/9206f2fd-df4e-414b-8160-66e9d47f3906" />
+
+### Changing the Desktop Background
+
+I created an image to utilize as a desktop background via Paint on my threat actor machine. I then uploaded the image to be used as their background:
+
+<img width="926" height="355" alt="image" src="https://github.com/user-attachments/assets/066cffa0-3f96-4929-8d42-1e335135e922" />
+
+I then set it as the background!
+
+<img width="1679" height="950" alt="image" src="https://github.com/user-attachments/assets/fae85690-5dee-44ee-a668-8d0d1da88456" />
+
+yeah... perfect.
+
+### Dropping a Desktop Message
+
+I created a simple text file named `README.txt` and uploaded it to the victim's desktop:
+
+<img width="963" height="399" alt="image" src="https://github.com/user-attachments/assets/562e7fe3-a9fc-4beb-bbeb-3521f097fbc5" />
+
+<img width="554" height="243" alt="image" src="https://github.com/user-attachments/assets/7e5e7bed-b928-4ca1-bc21-d83142d12d49" />
+
+## Monitoring the Victim
+
+I enabled Keylogger and typed passwords on the victim's machine:
+
+<img width="1024" height="321" alt="image" src="https://github.com/user-attachments/assets/cf9c5be0-78af-4e74-9ba8-dfc3a236738f" />
+
+<img width="1159" height="466" alt="image" src="https://github.com/user-attachments/assets/48b7dbe9-ad17-4041-9ef7-f76c572609ec" />
+
+Next, I utilized the **Remote Desktop** to observe activity:
+
+<img width="1177" height="855" alt="image" src="https://github.com/user-attachments/assets/1af40104-b516-41fd-bba1-61963ff343ed" />
+
+> terrifying!!
+
+## Process Control
+
+On the victim machine, I opened an instance of notepad. From Quasar, I terminated the process:
+
+<img width="598" height="368" alt="image" src="https://github.com/user-attachments/assets/4a77a2fa-fd13-40d7-b400-56d89b4ef041" />
+
+## 
