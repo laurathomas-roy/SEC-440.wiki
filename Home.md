@@ -8,3 +8,4 @@ Welcome to the SEC-440 wiki!
 - [[Lab05: The North Remembers]]
 - [[Lab06: Dracarys Burning Down Attack Vectors!]]
 - [[Lab07: A Man with No Face]]
+- [[Lab08: Hunting Insider Threats and RATs]]
