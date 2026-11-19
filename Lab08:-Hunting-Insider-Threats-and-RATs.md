@@ -9,3 +9,7 @@ On my Threat Actor's Machine (DC01 in my case), I downloaded **QuasarRAT** from 
 <img width="1257" height="303" alt="image" src="https://github.com/user-attachments/assets/f937c2aa-f783-4065-a408-9a29c20b634c" />
 
 ## Performing Remote Actions
+
+Once connected, I can explore **QuasarRAT's functionalities** by playing around with the RAT! I first cleaned up my victim's Sysmon events.
+
+On the Threat Actor's VM, I used the `File Manager` 
