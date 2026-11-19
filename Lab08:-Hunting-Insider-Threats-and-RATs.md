@@ -4,4 +4,8 @@
 
 ## Setting Up and Configuring the QuasarRAT
 
-On my Threat Actor's Machine (DC01 in my case), I downloaded **QuasarRAT** from Github and followed the configuration steps from [Getting Started](https://github.com/quasar/Quasar/wiki/Getting-Started). After this process, I downloaded the payload to my victim Windows system (Win11) by copying it over via Google Drive. After transferring `qrat.exe` to my victim, I executed it with regular permissions, not as an administrator.
+On my Threat Actor's Machine (DC01 in my case), I downloaded **QuasarRAT** from Github and followed the configuration steps from [Getting Started](https://github.com/quasar/Quasar/wiki/Getting-Started). After this process, I downloaded the payload to my victim Windows system (Win11) by copying it over via Google Drive. After transferring `qrat.exe` to my victim, I executed it with regular permissions, not as an administrator. Going back to my threat actor, I can see that the victim now appears as an active session!
+
+<img width="1257" height="303" alt="image" src="https://github.com/user-attachments/assets/f937c2aa-f783-4065-a408-9a29c20b634c" />
+
+## Performing Remote Actions
