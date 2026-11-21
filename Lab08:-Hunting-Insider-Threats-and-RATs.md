@@ -102,3 +102,45 @@ I lastly used the `Client Management -> Elevate Client Permissions` to elevate m
 
 <img width="847" height="397" alt="image" src="https://github.com/user-attachments/assets/de8a3b26-ef0d-45eb-a62c-9bf38fb0aae0" />
 
+## Hunting QuasarRAT with Sysmon
+
+Now, I will be switching to the Threat Hunter role. First, I found evidence that proves the threat actor uploaded files to `C:\Users\Public\Documents`. I was able to find this via Sysmon:
+
+<img width="726" height="317" alt="image" src="https://github.com/user-attachments/assets/5d2e1074-5ee1-44a2-bf9c-9cb8ae5a89e5" />
+
+Next, I found logs for the sent Message Box. It does not necessarily show any specific logs signifying the message box, but this is the network connection that is created following the message box being sent, including the IP address of the Threat Actor.
+
+<img width="932" height="473" alt="image" src="https://github.com/user-attachments/assets/b7cd7d47-096f-4a7b-8767-b2759acd97a5" />
+
+Next was for the image upload to for the Desktop Background. Through my Quasar process, I was not able to change the background from there, I had to do it manually after a file upload. Below shows the evidence of the file upload:
+
+<img width="714" height="320" alt="image" src="https://github.com/user-attachments/assets/5679dd58-5687-4558-9809-b00433986701" />
+
+Below shows the logs from adding a desktop message as a text file (the README.txt file):
+
+<img width="713" height="317" alt="image" src="https://github.com/user-attachments/assets/1a77636e-c8a6-45a0-8902-75babd8e3f56" />
+
+Now, to find evidence that the keylogger was enabled. Since my Velociraptor was not functional after the previous lab, I was unfortunately unable to find any evidence of the keylogger being active except for Quasar notifying when logs were requested or accessed:
+
+<img width="504" height="166" alt="image" src="https://github.com/user-attachments/assets/f7e87cf6-fe8c-473f-852a-bcb7ba71b59d" />
+
+For a confirmation of Remote Desktop activity, I was able to see the session begin via a notification:
+
+<img width="507" height="160" alt="image" src="https://github.com/user-attachments/assets/08a0ee75-d47d-4fcd-b28d-9ff6bdb72ae8" />
+
+I was able to see these logs pertaining to process termination on the victim machine:
+
+<img width="1026" height="508" alt="image" src="https://github.com/user-attachments/assets/48ce9707-bef0-4401-aaeb-6166cee20425" />
+
+Below shows evidence of a new user account being created, as well as being able to escalate their privileges:
+
+<img width="984" height="396" alt="image" src="https://github.com/user-attachments/assets/63f7ddf1-436e-4ab3-a0bd-7d5de6ce0433" />
+
+<img width="804" height="417" alt="image" src="https://github.com/user-attachments/assets/12bcd883-0d0b-4548-ae99-4f04011d7e45" />
+
+Lastly, I looked for evidence showing privilege escalation from the threat actor. Same as the keylogger, I was not able to find such evidence just through Sysmon. This shows me the capabilities of Sysmon alone aren't enough for monitoring on a system.
+
+**This concludes my work for this lab!**
+
+## Reflection
+
