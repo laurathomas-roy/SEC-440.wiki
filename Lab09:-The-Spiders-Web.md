@@ -28,8 +28,8 @@ For hunting purposes, I will be able to correlate these event types. A likely ex
 
 ## Detecting WebShell Activity Using Sysmon
 
-On the Threat Actor's Machine (Kali), I want to explore the available services running on the target (DC01). I ran an nmap port scan against the DC01 server with the following command:
+On the Threat Actor's Machine (Kali), I want to explore the available services running on the target (SRV02). I ran an nmap port scan against the SRV02 server with the following command:
 
-<img width="716" height="220" alt="image" src="https://github.com/user-attachments/assets/223c6c65-8f9d-4f15-a094-f4f5dec8d247" />
+<img width="718" height="184" alt="image" src="https://github.com/user-attachments/assets/0ad87570-696b-4fcf-812e-098d98482652" />
 
 From this, an output file was created. I was able to find out that
