@@ -78,3 +78,14 @@ In the search bar:
 
 `http://target.com/shell.aspx?x=ipconfig`
 
+## Detecting PowerShell Backdoor Using Sysmon
+
+In this task, I will be using my webshell to download my first tooling, which is my reverse shell written in PowerShell. Downloading this and having it ready is crucial for the success of future labs.
+
+I first modified my Sysmon configuration again to include the following and then updated the config:
+
+<img width="973" height="137" alt="image" src="https://github.com/user-attachments/assets/a9624eb0-a5e2-4bc4-b25a-7c1f6b44f94c" />
+
+<img width="657" height="99" alt="image" src="https://github.com/user-attachments/assets/c7b33037-9e38-43eb-a8bc-231bb5bdcd0f" />
+
+Next, I made a file called `revshell.ps1` and added the given Reverse Shell code. 
