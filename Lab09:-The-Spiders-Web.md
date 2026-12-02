@@ -4,4 +4,32 @@
 
 ## Reconfiguring Sysmon to Monitor Process Execution + File Creation
 
-Beginning this lab on the Threat Hunter Machine (
+Beginning this lab on the Threat Hunter Machine (DC01), I made sure that the **Process Creation** (Event ID 1) and **File Creation** (Event ID 11) events were in my sysmon config:
+
+<img width="616" height="110" alt="image" src="https://github.com/user-attachments/assets/d63ec1b0-2a94-43d2-8c7a-767a1330e5f1" />
+
+<img width="597" height="112" alt="image" src="https://github.com/user-attachments/assets/8167169e-0a88-451c-ab9f-7bab02aad582" />
+
+To save and apply the new rules, I ran the following command:
+
+<img width="871" height="303" alt="image" src="https://github.com/user-attachments/assets/d927b8da-d818-4579-a773-fab9a6536a5d" />
+
+### Expectations and Hunting Tips
+
+I expect to see logs with my newly edited configuration in the following ways:
+
+* For Event ID 1, I will be able to see if the user starts **cmd.exe** or **powershell.exe**. As well as this, I will be able to see the full command line process argument (eg. **cmd.exe /c whoami**). Lastly, I will be able to spot the parent process.
+
+* For Event ID 11, I will be able to see creation events for **.aspx** files (Webshells) when they are copied or dropped into **C:\inetpub\wwwroot**. As well as this, the full file path will be captured, as well as user context (eg. IUSR, Network Service, or attacker user).
+
+For hunting purposes, I will be able to correlate these event types. A likely exploitation sequence is as such:
+
+**Event ID 11:** WebShell file dropped by -> **Event ID 1:** Web server process (eg. **w3wp.exe) starts **cmd.exe** using that shell.
+
+## Detecting WebShell Activity Using Sysmon
+
+On the Threat Actor's Machine (Kali), I want to explore the available services running on the target (DC01). I ran an nmap port scan against the DC01 server with the following command:
+
+<img width="716" height="220" alt="image" src="https://github.com/user-attachments/assets/223c6c65-8f9d-4f15-a094-f4f5dec8d247" />
+
+From this, an output file was created. I was able to find out that
