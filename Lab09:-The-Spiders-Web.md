@@ -32,4 +32,49 @@ On the Threat Actor's Machine (Kali), I want to explore the available services r
 
 <img width="718" height="184" alt="image" src="https://github.com/user-attachments/assets/0ad87570-696b-4fcf-812e-098d98482652" />
 
-From this, an output file was created. I was able to find out that
+From this, an output file was created. I was able to find out that SVR02 is running an IIS server with a basic file upload center. I navigated the the below URL and was able to find the upload center:
+
+<img width="724" height="275" alt="image" src="https://github.com/user-attachments/assets/e86a81ba-24d6-4d88-bd50-35120ed535fb" />
+
+This upload center has a file upload vulnerability that I am going to try and take advantage of with an ASPX webshell >:)
+
+I copied the given shell script to a new file called `shell.aspx`. The given WebShell is written in ASP.NET (C#), which allows an attacker to execute system commands via the browser by passing them as a query string parameter. It gives remote code execution (RCE) capability via HTTP(S), making it a simple but powerful backdoor if deployed on a web server.
+
+I used the upload center to upload my shell file to the site. After uploading it, I ran a whoami command through it to test it like so:
+
+<img width="404" height="122" alt="image" src="https://github.com/user-attachments/assets/762607e2-9ee1-4e2d-b1ad-88b0d25706d3" />
+
+<img width="928" height="210" alt="image" src="https://github.com/user-attachments/assets/cb0cd5b8-aaf6-4f80-b70c-9792e44215de" />
+
+It works! I am able to see that the web server is running with the user context of iis apppool\defaultapppool.
+
+I used the webshell to run another command. I created a directory called `tools` that I could use to upload my tooling later:
+
+<img width="1017" height="185" alt="image" src="https://github.com/user-attachments/assets/e20dbfc8-cdcd-4b45-b251-b69730230acf" />
+
+Running dir against the file location:
+
+<img width="958" height="428" alt="image" src="https://github.com/user-attachments/assets/69e82e3a-445a-458c-bd75-7f3e6c9e10d3" />
+
+Time to check on my Sysmon results! I want to make sure that I can hunt the threat actor's activity. First, I checked to see the full path and name of the file created for the webshell:
+
+<img width="618" height="352" alt="image" src="https://github.com/user-attachments/assets/1578450e-3a82-417f-bf8e-f4448cf58420" />
+
+This command was executed by w3wp.exe, which is a worker process for IIS web requests, and is trusted:
+
+<img width="809" height="398" alt="image" src="https://github.com/user-attachments/assets/f73c96ca-4809-4e46-9563-40a609d296df" />
+
+The associated user with the file creation and process execution is the earlier found user, iis apppool\defaultapppool:
+
+<img width="804" height="380" alt="image" src="https://github.com/user-attachments/assets/97d287c2-d975-4e63-9f5b-39081f4da860" />
+
+An attacker could try to evade this detection by obfuscating the file uploaded, as well as the commands run, as I am able to monitor the run commands from Sysmon. The uploaded script can include variables to make the shell a bit more complicated, like the following:
+
+In the webshell:
+
+`string cmd = Request.QueryString["x"];`
+
+In the search bar:
+
+`http://target.com/shell.aspx?x=ipconfig`
+
