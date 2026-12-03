@@ -128,6 +128,10 @@ Then, I was able to find the process who opened the network connection to port 8
 
 <img width="623" height="488" alt="image" src="https://github.com/user-attachments/assets/b525ed49-68ea-4786-8a3a-67d292b24161" />
 
+I was able to find the remote-executed commands:
+
+<img width="601" height="276" alt="image" src="https://github.com/user-attachments/assets/8fef9eb4-17c6-4c0c-afa9-d56bf16373ba" />
+
 
 
 
