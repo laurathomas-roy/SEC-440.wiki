@@ -132,9 +132,18 @@ I was able to find the remote-executed commands:
 
 <img width="601" height="276" alt="image" src="https://github.com/user-attachments/assets/8fef9eb4-17c6-4c0c-afa9-d56bf16373ba" />
 
+<img width="620" height="455" alt="image" src="https://github.com/user-attachments/assets/cb1c902b-c44c-4557-9956-527f8976d930" />
 
+I believe that the main artifact that points to this being a reverse shell is the downloading of the powershell script from IIS, as shown below:
 
+<img width="726" height="87" alt="image" src="https://github.com/user-attachments/assets/5762dbe3-4957-4fb9-b352-3f804170635e" />
+
+Lastly, this can be very easily detected and blocked with request blocking for the URL rewrite. If requests for file upload were blocked specifically for certain file types and destinations, this event would not have been able to occur.
 
 ## Reflection
 
+I learned a lot this lab, especially from a threat hunter perspective. This lab reminds me a lot of my Web and Application Security I took, where we utilized webshells to gain access to more information. I enjoyed learning more about how to monitor this activity and how to potentially mitigate the risk in my own environment. One thing I struggled with this lab was getting the actual reverse shell working through the URL. After a while of troubleshooting, I realized the actual configuration for the reverse shell included an IP address that was defined in the lab, but did not translate to my environment. After fixing it to the correct IP address, everything worked fine! I placed a below screenshot of my error that pointed me to my solution:
+
 <img width="1217" height="374" alt="image" src="https://github.com/user-attachments/assets/c08a1da1-e594-4c50-baa4-a8a149ba5ddd" />
+
+**this concludes my work for this lab!**
