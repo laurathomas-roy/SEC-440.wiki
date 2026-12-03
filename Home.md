@@ -10,3 +10,5 @@ Welcome to the SEC-440 wiki!
 - [[Lab07: A Man with No Face]]
 - [[Lab08: Hunting Insider Threats and RATs]]
 - [[Lab09: The Spiders Web]]
+- [[Lab10: Power is Power]]
+- [[Lab11: Exfil]]
