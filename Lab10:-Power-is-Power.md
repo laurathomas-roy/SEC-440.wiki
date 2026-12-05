@@ -6,9 +6,10 @@
 
 ## Exploiting SeImpersonatePrivilege to Gain SYSTEM Access
 
-SeImpersonatePrivilege is a Windows privilege that allows processes act as other users following authentication via a connection or token. Threat actors 
+SeImpersonatePrivilege is a Windows privilege that allows processes act as other users following authentication via a connection or token. Threat actors could take advantage of this privilege to escalate privileges and access systems with full escalation that is not intended.
 
-Explain SeImpersonatePrivilege and how it can be used by threat actors.
+To begin this lab, I started a netcat listener on my Kali VM:
 
+<img width="512" height="177" alt="image" src="https://github.com/user-attachments/assets/0261cd32-e7b3-4649-99a5-994075438dc3" />
 
-To begin this lab, 
+I then used the `revshell.ps1` file to begin my reverse shell, as was done in the previous lab.
