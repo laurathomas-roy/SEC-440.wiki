@@ -96,5 +96,25 @@ I added the user to the Remote Desktop Users group the same way and then used xf
 
 Back to finding evidence! On SVR02, I looked for some clues. First, for Hash Dumping:
 
+<img width="558" height="221" alt="image" src="https://github.com/user-attachments/assets/7ed4a405-eaf9-44bd-b0d9-e0a92d8a972d" />
+
+<img width="503" height="246" alt="image" src="https://github.com/user-attachments/assets/48ec0d59-c4cf-45da-8f68-fd8ee4956c4b" />
+
+<img width="490" height="253" alt="image" src="https://github.com/user-attachments/assets/67dd0d36-9613-46fb-a128-b8d2c83350b5" />
+
+<img width="447" height="259" alt="image" src="https://github.com/user-attachments/assets/85edf77b-38bc-4ef6-bf6e-e2c7a5891ea7" />
+
 Then, I looked for New User Creation:
+
+<img width="581" height="359" alt="image" src="https://github.com/user-attachments/assets/358c6b55-1b09-43f3-b3b8-9f92a679ea12" />
+
+<img width="433" height="295" alt="image" src="https://github.com/user-attachments/assets/e7318929-b0ff-4674-b68b-4d2ce26db6f5" />
+
+<img width="489" height="310" alt="image" src="https://github.com/user-attachments/assets/d3d2e5b0-826e-4e98-96a1-3dc924e2fac2" />
+
+## Pass-the-Hash
+
+In this task, I will be using the dumped hashes to perform **pass-the-hash**. I will be using Impacket’s Psexec module and CrackMapExec to run commands remotely using the dumped hashes.
+
+First, I started Zeek and made sure it was listening/capturing network traffic:
 
