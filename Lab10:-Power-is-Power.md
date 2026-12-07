@@ -118,3 +118,31 @@ In this task, I will be using the dumped hashes to perform **pass-the-hash**. I 
 
 First, I started Zeek and made sure it was listening/capturing network traffic:
 
+<img width="613" height="60" alt="image" src="https://github.com/user-attachments/assets/6a45ba8a-ded6-4979-8058-ccd8a5917690" />
+
+Then, I began to utilize Impacket and CrackMapExec. With this command, I was able to access the SRV02 server by passing the hash, giving me system access!
+
+<img width="605" height="278" alt="image" src="https://github.com/user-attachments/assets/02cd2825-9558-47b6-aa76-28cd0b38cd88" />
+
+Now, time to try using CrackMapExec. I was able to run the whoami command on the SRV02 server using the crackmapexec tool by passing the hash:
+
+<img width="608" height="374" alt="image" src="https://github.com/user-attachments/assets/6405ad8c-fa36-4699-b80f-309b88beebf9" />
+While I am not necessarily sure what I should be analyzing for within my zeek logs, I was able to find lots of network activity between my Kali VM and my SVR02 VM:
+
+<img width="786" height="404" alt="image" src="https://github.com/user-attachments/assets/9347165d-ddba-49b1-8e0d-9c493520b81a" />
+
+I was able to find proof of the Pass-the-Hash attacks via Sysmon and Windows Event Logs:
+
+<img width="546" height="280" alt="image" src="https://github.com/user-attachments/assets/561d0d04-c393-436c-8586-8df4754015bd" />
+
+<img width="506" height="206" alt="image" src="https://github.com/user-attachments/assets/ff66e964-b63d-4c4a-a00d-f78e12ff4d3b" />
+
+<img width="545" height="284" alt="image" src="https://github.com/user-attachments/assets/a836980a-dc25-4cf1-b04a-b87966b30875" />
+
+<img width="538" height="338" alt="image" src="https://github.com/user-attachments/assets/ea4408e3-65c4-4cba-98c9-a45d5c1b2627" />
+
+**this concludes my work for this lab!**
+
+## Reflection
+
+This lab was super fun, I especially enjoyed the Pass-the-Hash component. It was very entertaining (and also educational) to be able to understand how to achieve a very realistic foothold with a simple file upload. Building off of the previous lab to explore opportunities to exploit the SVR02 VM was lots of fun, and I learned a lot within the Event Viewer/Sysmon as well for how to properly examine such events. I unfortunately had to completely reinstall Zeek because it somehow disappeared, and even after having it configured and run, I did not know what information to look for in the logs for evidence. In the future, I would like to learn more about network traffic analysis and how to properly look for relevant evidence/information.
