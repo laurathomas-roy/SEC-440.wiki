@@ -53,3 +53,7 @@ Then, I converted this hex back into the original message!
 Since Zeek generates `dns.log` automatically, I can check it out for DNS activity! From the activity, I was able to find suspicious behavior through the fact that the majority of the DNS activity came from my remotesrv in a short time frame.
 
 **this concludes my work for this lab!**
+
+## Reflection
+
+This lab was super fun! I am still a little bit confused on how it worked, however, as my DNS requests via my command returned errors/timed out. However, it was still very intriguing to see the product through a method I've never seen before! I liked examining this lab with different hats: the threat actor, the threat hunter, and the victim. It felt more realistic to me, as this seems like something that I could examine from a blue team perspective in the future without actually being on the victim machine. It makes me wonder if there is any way to integrate networking rules and queries into a SIEM solution.
