@@ -50,5 +50,6 @@ Then, I converted this hex back into the original message!
 
 ## Analyze with Zeek
 
-Since Zeek generates `dns.log` automatically, I can check it out for DNS activity!
+Since Zeek generates `dns.log` automatically, I can check it out for DNS activity! From the activity, I was able to find suspicious behavior through the fact that the majority of the DNS activity came from my remotesrv in a short time frame.
 
+**this concludes my work for this lab!**
